@@ -1,0 +1,65 @@
+{
+  "drills": [
+    {
+      "case": "vlan-mismatch",
+      "inject_ts": "2026-12-26 03:29:32",
+      "symptom": "guest 无法 ping 通网关 10.10.30.1（pvid 被改为 20）",
+      "root_cause": "veth-guest pvid 30 被误改为 20",
+      "evidence": [
+        "evidence/l6_vlan-mismatch_fix.txt",
+        "evidence/l6_vlan-mismatch_inject.txt"
+      ],
+      "mttr_min": 0.0,
+      "fix_ts": "2026-12-26 03:29:34",
+      "fix_seconds": 0,
+      "fix_ok": true
+    },
+    {
+      "case": "route-loop",
+      "inject_ts": "2026-12-26 03:29:37",
+      "symptom": "ns-office ping 10.10.99.1 报 Time to live exceeded（From 10.10.20.10）",
+      "root_cause": "ns-edge 与 ns-dev 被写入互指的 10.10.99.0/24 路由，且 ns-dev 被误开 ip_forward=1 → 包在两跳之间打转直到 TTL 耗尽",
+      "evidence": [
+        "evidence/l6_route-loop_fix.txt",
+        "evidence/l6_route-loop_inject.txt"
+      ],
+      "mttr_min": 0.0,
+      "fix_ts": "2026-12-26 03:29:37",
+      "fix_seconds": 0,
+      "fix_ok": true
+    },
+    {
+      "case": "disk-full",
+      "inject_ts": "2026-12-26 03:29:38",
+      "symptom": "写 /mnt/netlab_disk 报 No space left on device",
+      "root_cause": "/mnt/netlab_disk tmpfs 被 dd 写满",
+      "evidence": [
+        "evidence/l6_disk-full_fix.txt",
+        "evidence/l6_disk-full_inject.txt"
+      ],
+      "mttr_min": 0.0,
+      "fix_ts": "2026-12-26 03:29:38",
+      "fix_seconds": 0,
+      "fix_ok": true
+    },
+    {
+      "case": "acl-block",
+      "inject_ts": "2026-12-26 03:29:35",
+      "symptom": "办公网 ping 研发主机 10.10.20.10 不通（ACL 误封）",
+      "root_cause": "FORWARD 链误加 -i vlan10 -o vlan20 DROP",
+      "evidence": [
+        "evidence/l6_acl-block_fix.txt",
+        "evidence/l6_acl-block_inject.txt"
+      ],
+      "mttr_min": 0.0,
+      "fix_ts": "2026-12-26 03:29:36",
+      "fix_seconds": 0,
+      "fix_ok": true
+    }
+  ],
+  "summary": {
+    "cases": 4,
+    "avg_mttr_min": 0.0,
+    "max_mttr_min": 0.0
+  }
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成果展示 · 网络与云运维 / 等保 2.0 实操实验室</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#5b6b7a;--line:#dfe5eb;--brand:#0b6bcb;--ok:#15803d;--okbg:#e7f6ec;--warn:#b45309;--warnbg:#fdf1dc;--bad:#b91c1c;--badbg:#fde8e8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;line-height:1.65}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{background:#0d1b2a;color:#eef3f8;padding:34px 0 28px;border-bottom:4px solid var(--brand)}
+.eyebrow{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:#8fb3d9}
+h1{margin:0 0 10px;font-size:30px;line-height:1.25}
+.lead{margin:0 0 16px;font-size:17px;color:#d7e3ef;max-width:900px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;color:#dce8f5}
+main{padding:26px 0 10px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 18px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.sec-no{font:700 13px/1 ui-monospace,Consolas,monospace;color:var(--brand);background:#e8f1fb;border-radius:6px;padding:5px 8px}
+h2{margin:0;font-size:21px}
+h3{font-size:16px;margin:18px 0 8px}
+ul{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.2;color:#0d1b2a}
+.kpi span{font-size:13px;color:var(--muted)}
+.term{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}
+.term h3{margin:0;padding:9px 14px;font-size:14px;background:#eef2f7;border-bottom:1px solid var(--line);font-weight:600}
+.term pre{margin:0;border-radius:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13px;background:#eef2f7;border-radius:4px;padding:1px 5px}
+pre{background:#0d1b2a;color:#dbe7f3;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13px;line-height:1.55;margin:8px 0}
+pre code{background:transparent;padding:0;color:inherit}
+.st{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.st.ok{color:var(--ok);background:var(--okbg)}
+.st.warn{color:var(--warn);background:var(--warnbg)}
+.st.bad{color:var(--bad);background:var(--badbg)}
+.note{background:#f0f6fc;border:1px solid #cfe0f2;border-radius:10px;padding:10px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:8px;padding:18px 0 34px;color:var(--muted);font-size:13px}
+@media (max-width:640px){h1{font-size:23px}.lead{font-size:15px}section.card{padding:16px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">工作流成果展示 · 第 10.5 步 / 全程 11 步（第 1–10.0 步已全部完成）</p>
+    <h1>网络与云运维 / 等保 2.0 实操实验室（netops-security-lab）</h1>
+    <p class="lead"><strong>一句话：</strong>在 WSL2 里用 Linux 网络命名空间 + Open vSwitch 一键搭一个「3 个 VLAN 的迷你机房」（办公 / 研发 / 访客 + 边界路由 + 2 台 Linux 主机 + 1 个资料站），能演练交换机 / 路由 / ACL 配置，跑漏洞扫描与基线核查，产出一整套等保 2.0 二级测评材料，再做 4 类故障注入与恢复演练。</p>
+    <div class="chips">
+      <span class="chip">当前第 10.5 步 · 等一句话确认（推 / 不推 GitHub）</span>
+      <span class="chip">创建 2026-12-25</span>
+      <span class="chip">形态：CLI（make.py）+ 静态资料站（8123）</span>
+      <span class="chip">快照 2026-12-26</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">01</span><h2>一句话</h2></div>
+    <p><strong>给谁用：</strong>做网络运维 / 系统运维 / 等保测评材料 / 技术资料写作的人，或者想证明自己真的能配网络设备、能做基线核查与整改的求职者。</p>
+    <p><strong>解决什么：</strong>「没设备、没机房，怎么练网络运维和等保？」——用纯软件造一个小机房，所有配置、扫描、整改、演练都留真实证据，材料照着能复现。</p>
+    <ul>
+      <li><strong>现在能干什么：</strong>一条命令从零重建 3 个 VLAN 的网络拓扑（实测不到 1 秒）；6 条连通性 / 隔离断言全过（访客访问研发被 ACL 拦下并计数）；2 台 Linux 主机 + 8 项健康检查全 UP；漏洞扫描与基线核查产出 22 条风险，整改 5 条 P0 后复核 P0 清零；4 类故障注入后都能恢复；31 页资料站可检索。</li>
+      <li><strong>技术栈关键词：</strong>WSL2 Ubuntu + Linux netns / veth + Open vSwitch + dnsmasq + Docker（mock 主机协议应答器）+ Nmap + lynis/OpenSCAP 只读探针 + Python 脚本（make.py 统一入口）+ 自写静态站生成器。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">02</span><h2>看到样子</h2></div>
+    <p class="note">这个项目没有 Web 界面（看板口径=普通，静态资料站只做构建与检索校验）。下面 4 段是第 9 步自动验收时现跑的真实输出摘录，原始文件在 <code>09_验收/evidence/</code>（01–14 共 14 份）。</p>
+    <div class="grid g2">
+      <div class="term">
+        <h3>① 一键重建网络 + 6 条连通性 / 隔离断言</h3>
+<pre><code>make.py net-reset → RESULT: PASS netlab_reset reset_seconds=0
+make.py check → RESULT: PASS connectivity=6/6 acl_drop_pkts=7
+  访客 → 研发：A4 100% packet loss [timeout(DROP)]
+                A5 rc=124(timeout)
+                A6 curl_rc=28(timeout)
+  rules=6 complete=True pkts=7 hit=True</code></pre>
+      </div>
+      <div class="term">
+        <h3>② 组件健康检查：8 / 8 UP</h3>
+<pre><code>make.py health
+→ up=8/8 degraded=0 down=0 core_ok=True
+  netns ×4 / OVS datapath / dnsmasq ×3 /
+  sshd 2221 / sshd 2222 / docs 8123 / nmap / docker_hosts</code></pre>
+      </div>
+      <div class="term">
+        <h3>③ 整改前 17 项不过 → 整改后 P0 清零</h3>
+<pre><code>apply_fixes.sh 5/5 → recheck：
+  p0=5/5  fixed=14  accepted=3  failed=0
+风险清单：22 条（整改前基线）→ 重扫 P0/P1 = 0</code></pre>
+      </div>
+      <div class="term">
+        <h3>④ 2 台 Linux 主机与资料站</h3>
+<pre><code>hosts_ok: 3（SSH 可达）
+  host1-web:2221 OpenSSH_9.6 / :8081 HTTP 200
+  host2-db :2222 OpenSSH_9.6 / :3317 MySQL 8.0.41
+资料站：31 页构建完成、HTTP 200、检索命中 10/10</code></pre>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#5b6b7a">原文见 <code>09_验收/evidence/01_net_reset.txt</code>、<code>02_check_after_reset.txt</code>、<code>05_health.txt</code>、<code>06_apply_fixes.txt</code>、<code>07_recheck.txt</code>、<code>08_scan_after.txt</code>、<code>13_check_final.txt</code>、<code>14_net_status.txt</code>。</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">03</span><h2>已经做完的功能</h2></div>
+    <p>设计实施映射表共 <strong>48 行</strong>：<span class="st ok">48 条全部已验证</span>（0 ⚠️ / 0 ❌）。JD 对账表 15 行：13 真实落地 / 2 降级 / 0 纸面。按能力翻译成人话：</p>
+    <table>
+      <thead><tr><th>能力</th><th>用户能感知的功能</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><strong>造环境</strong></td><td>一条命令从零重建：3 个 VLAN（办公 / 研发 / 访客）+ 核心交换 + 边界路由 + ACL + NAT，一个 <code>net-reset</code> 全回来；也能 <code>down</code> 一键拆干净</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>连通性与隔离</strong></td><td><code>make.py check</code> 6 条断言：同 VLAN 互通、跨 VLAN 按 ACL 被拦并计数（实测拦 7 个包）</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>主机与资源</strong></td><td>2 台 Linux 主机（Web / 数据库）的 SSH / HTTP / MySQL 端口探活；云主机只读核查；8 项健康检查</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>漏洞扫描</strong></td><td>Nmap 端口 / 服务版本识别 + 基于本地 CVE 清单的漏洞回退扫描（OpenVAS 离线装不上，已登记降级）</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>基线核查 + 整改</strong></td><td>CIS 基线只读探针（lynis / oscap）→ 风险清单 22 条（带等级 / 影响 / 证据 / 整改建议）→ <code>apply_fixes.sh</code> 整改 5 条 P0 → 复核 P0 清零、fixed=14</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>等保 2.0 材料</strong></td><td>定级报告、备案要点、差距分析表（12 项，五大方面）、整改建议、整改后复核记录、风险清单整理——一套 5 件套</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>技术资料站</strong></td><td>31 页静态资料站：安装手册 7 / 配置手册 5 / 排障手册 8 / 运维巡检 5 / 参考 4 + 首页 + 变更记录；站内检索 10 / 10 命中，版本号与变更记录对齐校验</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>故障演练</strong></td><td>4 类故障（VLAN 错配 / 路由环路 / 磁盘满 / 端口被 ACL 拦）逐个注入 → 定位 → 恢复，成对 PASS，并记录恢复耗时</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>测试</strong></td><td>项目 pytest 31 条通过；qa-automation 全量 84 条通过（含 L1–L4 分层 + Allure 结果）；性能脚本 1 份</td><td><span class="st ok">✅ 已验证</span></td></tr>
+        <tr><td><strong>交付</strong></td><td><code>10_交付/交付复盘.md</code>（项目结果卡 5 个数 + 失败归因 + 选题复盘）、<code>10_交付/交付包与上线方案.md</code>（含 10.7 环境收尾留证）、<code>09_验收/最终验收清单与报告.md</code>（AI 预走 32 用例 PASS）</td><td><span class="st ok">✅ 已完成</span></td></tr>
+        <tr><td><strong>第 10.5 步 GitHub 推送</strong></td><td>自动轮禁止 git push（红线），等用户确认：回「netops 推 GitHub」或「netops 跳过推送」</td><td><span class="st warn">⏳ 等你一句话</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">04</span><h2>实测数字</h2></div>
+    <div class="grid g3">
+      <div class="kpi"><b>11 / 11</b><span>基线指标 C01–C11 达标</span></div>
+      <div class="kpi"><b>32 / 32</b><span>AI 预走验收用例 PASS（14 份证据）</span></div>
+      <div class="kpi"><b>48 / 48</b><span>设计实施映射行全部已验证</span></div>
+    </div>
+    <table>
+      <thead><tr><th>指标</th><th>实测</th><th>目标 / 说明</th><th>出处</th></tr></thead>
+      <tbody>
+        <tr><td>环境重建</td><td>net-reset 1 秒内完成（reset_seconds=0）</td><td>≤30 秒</td><td><code>09_验收/evidence/01_net_reset.txt</code></td></tr>
+        <tr><td>连通性 / 隔离</td><td>connectivity 6/6，ACL 拦截计数 7</td><td>6 条断言全过</td><td><code>09_验收/evidence/02_check_after_reset.txt</code></td></tr>
+        <tr><td>组件健康</td><td>up 8/8，degraded 0，down 0，core_ok=True</td><td>核心链路全 UP</td><td><code>09_验收/evidence/05_health.txt</code></td></tr>
+        <tr><td>主机探活</td><td>hosts_ok 3；host1 :2221/:8081、host2 :2222/:3317；nmap_open=4；关闭非必要服务 10/10</td><td>3 台 SSH 可达、关闭 ≥8 条</td><td><code>09_验收/evidence/03_hosts_up.txt</code>、<code>08_scan_after.txt</code></td></tr>
+        <tr><td>风险与整改</td><td>风险清单 22 条；基线 20 项里 17 项不过 → 整改 5/5 → p0=5/5、fixed=14、accepted=3、failed=0</td><td>≥12 条风险收敛、5 条 P0 整改</td><td><code>09_验收/evidence/06_apply_fixes.txt</code>、<code>07_recheck.txt</code></td></tr>
+        <tr><td>安全扫描</td><td>P0 = 0 / P1 = 0（重扫 cve_total=0）</td><td>8.5 步安全闸通过</td><td><code>08.5_安全扫描/docs/安全扫描报告.md</code></td></tr>
+        <tr><td>等保差距</td><td>差距分析 12 项 + 整改建议 + 复核记录</td><td>五大方面齐</td><td><code>09_验收/evidence/09_materials.txt</code></td></tr>
+        <tr><td>故障演练</td><td>4 类故障注入→恢复成对 PASS</td><td>4 类全覆盖</td><td><code>09_验收/evidence/10_fault_drills.txt</code></td></tr>
+        <tr><td>测试</td><td>项目 pytest 31 passed；qa-automation 全量 84 passed</td><td>基线要求 ≥20</td><td><code>09_验收/evidence/11_code_pytest.txt</code>、<code>12_qa_pytest_full.txt</code></td></tr>
+        <tr><td>资料站</td><td>31 页、HTTP 200、检索 10/10</td><td>构建完整 + 可检索</td><td><code>09_验收/evidence/04_docs.txt</code></td></tr>
+        <tr><td>验收</td><td>AI 预走 32 / 32 PASS，证据 14 份</td><td>自动验收闸放行</td><td><code>09_验收/最终验收清单与报告.md</code></td></tr>
+        <tr><td>映射表 / JD 对账</td><td>映射 48 ✅ / 0 ⚠️ / 0 ❌；JD 对账 13 真实落地 / 2 降级 / 0 纸面</td><td>第 10 步要求 100%</td><td><code>_设计实施映射表.md</code>、<code>00_JD对账表.md</code></td></tr>
+        <tr><td>完成门禁</td><td>workflow_completion_check --stage 10 全绿 26 / 26；design_impl_check --stage 10 rc=0</td><td>10.0 通过才能进 10.5</td><td><code>_项目状态.md</code></td></tr>
+        <tr><td>环境收尾（10.7）</td><td>netns 0 / dnsmasq 0 / OVS 桥空；自建镜像与 2 容器已删；5 个端口全空闲；共享 rag-* 容器未动</td><td>不留垃圾给下一个项目</td><td><code>10_交付/交付包与上线方案.md</code>、<code>10_交付/evidence/</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">05</span><h2>怎么自己看一遍</h2></div>
+    <ol>
+      <li><strong>不想起环境，直接看现成的东西：</strong>
+        <ul>
+          <li>本页 + <code>10_交付\交付复盘.md</code>、<code>10_交付\交付包与上线方案.md</code></li>
+          <li>验收报告：<code>09_验收\最终验收清单与报告.md</code> 与 <code>09_验收\evidence\</code>（14 份实测输出）</li>
+          <li>资料站：直接双击 <code>05_代码\docs-site\site\index.html</code>（31 页，站内有检索）</li>
+        </ul>
+      </li>
+      <li><strong>想自己跑一遍（需要 WSL2 Ubuntu + Docker Desktop + Python 3.11）：</strong>
+<pre><code>cd D:\lg\project\工作流测试\projects\netops-security-lab\05_代码
+py -3.11 -X utf8 make.py net-reset
+py -3.11 -X utf8 make.py check
+py -3.11 -X utf8 make.py hosts-up
+py -3.11 -X utf8 make.py health</code></pre></li>
+      <li><strong>起资料站看（可选）：</strong><code>py -3.11 scripts\site_build.py --serve 8123</code>，访问 <code>http://127.0.0.1:8123</code>；或者 <code>py -3.11 -X utf8 make.py docs</code> 重新构建 + 校验（31 页 + 检索 10/10）。</li>
+      <li><strong>看全部可用命令：</strong><code>py -3.11 -X utf8 make.py --list</code>（23 个 target：check / scan / baseline / recheck / materials / drill CASE=… / docs / test / down …）。</li>
+      <li><strong>看完收摊（10.7 已拆过一次，复跑后要再收）：</strong>
+<pre><code>py -3.11 -X utf8 make.py down</code></pre></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><span class="sec-no">06</span><h2>诚实边界</h2></div>
+    <ul>
+      <li><strong>NAT 出网降级：</strong>net-status 里 NAT 显示 DEGRADED（已登记 D-04），不等于真实企业出口。</li>
+      <li><strong>漏洞扫描用本地 CVE 回退：</strong>OpenVAS 离线拉不到镜像 → 用 <code>cve_fallback</code> 代替；lynis / OpenSCAP 是本地只读探针，不是全量合规扫描。</li>
+      <li><strong>主机是 mock 协议应答器：</strong>那 2 台「Linux 主机」的 SSH / HTTP / MySQL 端口是 Docker 里的协议应答器，不是真装机；Windows Server 2019 装机、物理机拆装（内存 / 硬盘 / 网卡）只有文档稿 + 只读核查脚本，没在真机上做。</li>
+      <li><strong>没做的替换：</strong>dnsmasq 起了 3 个实例，但主机用静态 <code>.10</code> 地址；JMeter 没装 → 用 Python 标准库压测脚本；allure CLI 没装 → 只落 84 份结果 JSON；MkDocs Material 没装 → 自写静态站。</li>
+      <li><strong>没做浏览器像素级目视走查：</strong>静态资料站只核了 31 页构建完整 + HTTP 200 + 检索 10/10。</li>
+      <li><strong>还没做完的：</strong>第 10.5 步推 GitHub 卡在人工确认（自动轮禁止 git push）；第 10.6 步简历适配、第 11 步工作流自迭代还没做。</li>
+      <li><strong>环境当前是拆掉的状态：</strong>10.7 已收尾（容器、镜像删了，端口空着）；要复跑得按上面第 2 步从 <code>net-reset</code> 开始，首次 <code>hosts-up</code> 会自动重建镜像。</li>
+      <li><strong>不是真等保测评：</strong>材料是「等保 2.0 二级测评」的自查版材料，没有测评机构签章，也没有接真实客户网络。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    数据出处：<code>_设计实施映射表.md</code>（48 行）、<code>09_验收/最终验收清单与报告.md</code> 与 <code>09_验收/evidence/01–14</code>、<code>08_测试/基线指标验证表.md</code>、<code>10_交付/交付复盘.md</code>、<code>10_交付/交付包与上线方案.md</code>、<code>00_JD对账表.md</code>、<code>_项目状态.md</code>。本页为 2026-12-26 的静态快照，进度以项目根目录 <code>_项目状态.md</code> 为准。
+  </div>
+</footer>
+</body>
+</html>

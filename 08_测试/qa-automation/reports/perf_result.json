@@ -1,0 +1,100 @@
+{
+  "ts": "2026-12-26 02:53:22",
+  "target": "http://127.0.0.1:8123",
+  "tool": "perf_test.py (stdlib threading + http.client)",
+  "rows": [
+    {
+      "path": "/index.html",
+      "concurrency": 10,
+      "duration_s": 10.49,
+      "requests": 8744,
+      "errors": 0,
+      "error_rate": 0.0,
+      "tps": 833.9,
+      "avg_ms": 11.52,
+      "p95_ms": 26.02,
+      "statuses": {
+        "200": 8744
+      },
+      "bytes": 50452880
+    },
+    {
+      "path": "/index.html",
+      "concurrency": 20,
+      "duration_s": 10.48,
+      "requests": 8196,
+      "errors": 0,
+      "error_rate": 0.0,
+      "tps": 782.0,
+      "avg_ms": 24.86,
+      "p95_ms": 28.67,
+      "statuses": {
+        "200": 8196
+      },
+      "bytes": 47290920
+    },
+    {
+      "path": "/index.html",
+      "concurrency": 50,
+      "duration_s": 10.84,
+      "requests": 6419,
+      "errors": 36,
+      "error_rate": 0.0056,
+      "tps": 592.0,
+      "avg_ms": 80.53,
+      "p95_ms": 523.0,
+      "statuses": {
+        "200": 6383,
+        "0": 36
+      },
+      "bytes": 36829910
+    },
+    {
+      "path": "/search_index.json",
+      "concurrency": 10,
+      "duration_s": 10.25,
+      "requests": 7246,
+      "errors": 0,
+      "error_rate": 0.0,
+      "tps": 706.7,
+      "avg_ms": 13.84,
+      "p95_ms": 28.32,
+      "statuses": {
+        "200": 7246
+      },
+      "bytes": 291289200
+    },
+    {
+      "path": "/search_index.json",
+      "concurrency": 20,
+      "duration_s": 10.47,
+      "requests": 7358,
+      "errors": 1,
+      "error_rate": 0.0001,
+      "tps": 703.0,
+      "avg_ms": 27.62,
+      "p95_ms": 29.96,
+      "statuses": {
+        "200": 7357,
+        "0": 1
+      },
+      "bytes": 295751400
+    },
+    {
+      "path": "/search_index.json",
+      "concurrency": 50,
+      "duration_s": 10.92,
+      "requests": 6202,
+      "errors": 43,
+      "error_rate": 0.0069,
+      "tps": 567.8,
+      "avg_ms": 83.2,
+      "p95_ms": 525.5,
+      "statuses": {
+        "0": 43,
+        "200": 6159
+      },
+      "bytes": 247591800
+    }
+  ]
+}

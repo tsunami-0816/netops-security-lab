@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>02 路由环路 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html" class="on">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>排障 02 · 路由环路</h1>
+<h2>现象</h2>
+<p><code>ping</code> 某个目标不通，输出里报 <code>Time to live exceeded</code>（TTL 耗尽，包在两跳之间打转）；<code>traceroute</code> 在两跳之间来回；两跳的转发计数快速上涨。</p>
+<p>（本实验演练的实测实例：<code>ns-office ping 10.10.99.1</code> 报 <code>From 10.10.20.10 icmp_seq=1 Time to live exceeded</code>，见 <code>ops/drill/route-loop.md</code> 与 <code>evidence/l6_route-loop_inject.txt</code>。）</p>
+<h2>定位命令</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge ip route show&quot;        # 看有没有 10.10.99.0/24 via 10.10.20.10
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-dev ip route show&quot;        # 看有没有 10.10.99.0/24 via 10.10.20.1
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-dev sysctl net.ipv4.ip_forward&quot;   # 预期 0；被误开成 1 才会成环
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-office ping -c 1 -W 2 10.10.99.1&quot; # 看是否 Time to live exceeded</code></pre>
+<h2>根因</h2>
+<p><code>ns-edge</code> 与 <code>ns-dev</code> 上被写入了<b>互指</b>的 <code>10.10.99.0/24</code> 路由：<code>ns-edge → via 10.10.20.10</code>（ns-dev），<code>ns-dev → via 10.10.20.1</code>（ns-edge）；同时 <code>ns-dev</code> 被误开了 <code>ip_forward=1</code>（主机本不该转发）→ 包在两跳之间来回直到 TTL 耗尽。演练脚本 <code>netlab/fault_inject.sh route-loop</code> 注入的正是这两条路由 + <code>ns-dev ip_forward=1</code>。</p>
+<blockquote>只写互指路由但另一跳 <code>ip_forward=0</code>（例如写到 <code>ns-office</code> 上）时<b>不会真的成环</b>：包在第一跳就被丢掉，ping 只报 100% 丢包 / <code>Redirect Host</code>，没有 <code>Time to live exceeded</code>——所以判定必须要求「不通 且 含 Time to live exceeded」。</blockquote>
+<h2>恢复</h2>
+<pre><code># 方式 A：用演练脚本的恢复分支（删两侧 10.10.99.0/24 路由 + 恢复 ns-dev ip_forward=0 + 复测）
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;cd /mnt/d/lg/project/工作流测试/projects/netops-security-lab/05_代码 &amp;&amp; bash netlab/fault_inject.sh --fix route-loop&quot;
+# 方式 B：手工恢复
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge ip route del 10.10.99.0/24&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-dev ip route del 10.10.99.0/24&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-dev sysctl -w net.ipv4.ip_forward=0&quot;
+# 方式 C：直接重建（推荐）
+NETLAB_DP=bridge bash 05_代码/netlab/netlab.sh reset</code></pre>
+<h2>验证</h2>
+<pre><code>py -3.11 05_代码/netlab/net_check.py → RESULT: PASS connectivity=6/6 acl_drop_pkts=N（N≥1）
+ip netns exec ns-edge ip route show | grep 10.10.99 → 空；ns-dev ip_forward=0
+data/fault_drills.json → route-loop fix_ok=true（mttr_min 为 --fix 命令耗时口径，见 README §5）</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

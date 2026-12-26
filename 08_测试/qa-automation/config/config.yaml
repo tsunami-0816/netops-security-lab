@@ -1,0 +1,45 @@
+# 测试环境配置 —— 本项目为非 HTTP 的基础设施运维实验室（netns/OVS 脚本 + Docker 主机容器 + 只读静态资料站）。
+# 无登录/账号/token 体系；不写死任何密码（hosts 是 mock 协议应答器，无真实凭据）。
+env: local
+
+# 被测入口（CLI 接口 = 05_代码/make.py 的 target 与 scripts/*.py；退出码 + 末行 RESULT 契约）
+entry:
+  make: 05_代码/make.py
+  wsl_distro: Ubuntu-22.04
+  wsl_user: root
+
+# 资料站（唯一 HTTP 读接口，L4 一致性 + perf_test.py 压测目标）
+docs:
+  base_url: http://127.0.0.1:8123
+  index: /index.html
+  search_index: /search_index.json
+
+# Docker 主机容器端口（只绑 127.0.0.1，见 hosts/docker-compose.yml）
+hosts:
+  host1_web_ssh: 2221
+  host1_web_http: 8081
+  host2_db_ssh: 2222
+  host2_db_mysql: 3317
+  expect_sshd_banner: "OpenSSH_9.6p1"      # F-01 整改后基线（整改前 8.9p1）
+  expect_mysql_version: "8.0.41"           # F-04 整改后基线（整改前 8.0.36）
+
+# 网络命名空间（L1 连通性/ACL 断言）
+netns:
+  office: ns-office
+  dev: ns-dev
+  guest: ns-guest
+  edge: ns-edge
+
+# 基线种子（第 7.5 步重置后确定值；测试不得依赖除此之外的历史数据）
+seed:
+  connectivity_total: 6
+  acl_drop_min_pkts: 7
+  risk_items_rows: 22          # 整改前基线清单（Q-012 口径，第 8 步定案见 基线指标验证表）
+  baseline_fail: 17
+  pytest_min_cases: 20
+
+# 性能压测参数（perf_test.py，8.5.1）
+perf:
+  durations_sec: 10
+  concurrency_levels: [10, 20, 50]
+  timeout_sec: 5

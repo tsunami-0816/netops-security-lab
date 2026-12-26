@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>TCP/IP 基础速查 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html" class="on">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>TCP/IP 基础速查</h1>
+<blockquote>配套本实训室的地址规划：VLAN 10 = 10.10.10.0/24，VLAN 20 = 10.10.20.0/24，VLAN 30 = 10.10.30.0/24，汇聚 10.10.0.0/16。</blockquote>
+<h2>1. 地址与掩码</h2>
+<table><tr><th>项</th><th>公式</th><th>VLAN 10 示例（10.10.10.0/24）</th></tr><tr><td>网络地址</td><td>IP AND 掩码</td><td>10.10.10.0</td></tr><tr><td>广播地址</td><td>主机位全 1</td><td>10.10.10.255</td></tr><tr><td>可用主机数</td><td>2^(32-24) − 2</td><td>254</td></tr><tr><td>默认网关</td><td>首主机或末主机</td><td>10.10.10.1</td></tr><tr><td>地址池</td><td>网关 + 1 起</td><td>10.10.10.100 ~ 10.10.10.200</td></tr></table>
+<h2>2. 常用命令（本机可跑）</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip -br addr&quot;                 # 接口与地址
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip route show&quot;               # 路由表
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip neigh show&quot;               # ARP 邻居
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;bridge fdb show | head&quot;      # 二层转发表
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;tcpdump -ni br-core -c 5&quot;    # 抓包</code></pre>
+<h2>3. 排障三问</h2>
+<ol><li><b>通不通</b>：<code>ping</code> / <code>curl -sI</code> / <code>nc -z</code>；对应 <code>net_check.py</code>。</li><li><b>卡在哪一层</b>：二层 <code>bridge vlan show</code> / <code>bridge fdb</code>；三层 <code>ip route get</code>；四层 <code>ss -lntp</code> / <code>iptables -L -n -v</code>。</li><li><b>是不是被拦</b>：<code>iptables -L FORWARD -n -v</code> 计数 + <code>tcpdump</code> 是否只见 SYN（见 <code>captures/s2_syn_retrans.pcap</code>）。</li></ol>
+<h2>4. 本实训室数据面速记</h2>
+<ul><li><code>br-core</code>：<code>vlan_filtering 1 vlan_default_pvid 0</code>；access 口 PVID 10/20/30 为 untagged；<code>veth-trunk</code> 带 tag 10/20/30。</li><li>跨 VLAN：走 <code>ns-edge</code> 的 FORWARD 链，链默认策略 ACCEPT + 6 条显式规则（只 DROP 访客 30 → 研发 20）；F-05 的 INPUT DROP 是宿主侧加固，和 FORWARD 无关。</li><li>VLAN 30（guest）不访问 VLAN 20（ACL DROP）；到 VLAN 10 放行；NAT 降级，无出网口。</li></ul><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

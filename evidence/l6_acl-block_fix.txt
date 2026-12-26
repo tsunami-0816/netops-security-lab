@@ -1,0 +1,4 @@
+[fix] ns-edge 删除误封规则 -i vlan10 -o vlan20 -j DROP
+[verify] ns-office ping 10.10.20.10 → rc=0（预期通）
+[time] mode=fix case=acl-block seconds=0
+RESULT: PASS case=acl-block mode=fix

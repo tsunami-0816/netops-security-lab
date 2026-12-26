@@ -1,0 +1,21 @@
+﻿编号,suite,类别,检查项,方法,实际值,期望,结果,级别,整改项,整改建议
+L-01,lynis,SSH,SSH 服务版本 ≥ 9.0,degraded:读 sshd_config # SSHD_VERSION,OpenSSH_8.9p1 Ubuntu-3ubuntu0.10,≥ 9.0,fail,高,F-01,升级 OpenSSH 到 9.6p1（离线：替换版本基线并重启服务）
+L-02,lynis,SSH,禁止 root 直接登录,degraded:读 sshd_config,yes,no,fail,高,F-02,PermitRootLogin no
+L-03,lynis,SSH,禁止空口令登录,degraded:读 sshd_config,yes,no,fail,高,F-02,PermitEmptyPasswords no
+L-04,lynis,SSH,最大认证尝试 ≤ 4,degraded:读 sshd_config,6,≤ 4,fail,中,F-02,MaxAuthTries 3
+L-05,lynis,SSH,关闭口令认证（key-only）,degraded:读 sshd_config,yes,no,fail,中,F-02,PasswordAuthentication no
+L-06,lynis,服务最小化,关闭 ≥8 项非必要服务,读 evidence/l2_closed_services.json,10,≥ 8,pass,中,F-03,scans/close_services.sh
+L-07,lynis,审计,开启审计策略,读 data/audit_policy.conf,缺失,enabled=true,fail,高,F-04,落审计策略：日志源/留存 180 天/只追加
+L-08,lynis,口令,口令复杂度 minlen ≥ 12,读 data/security_policy.conf,缺失,minlen=12,fail,中,F-04,落口令策略：长度 12/复杂度/90 天过期
+L-09,lynis,防火墙,INPUT 默认策略 DROP,WSL: iptables -S INPUT | head -1,-P INPUT ACCEPT,-P INPUT DROP,fail,高,F-05,iptables -P INPUT DROP + 放行 lo/ESTABLISHED
+L-10,lynis,数据,全盘加密（LUKS）,degraded:检查 WSL 根分区,未启用 LUKS,已启用,fail,中,,接受风险：实验机无敏感数据；生产环境启用 LUKS/云盘加密
+O-01,oscap,网络,MySQL 3317 仅绑定 127.0.0.1,读 hosts/docker-compose.yml,0.0.0.0:3317:3306,仅回环,fail,高,F-04,端口映射改为 127.0.0.1:3317:3306
+O-02,oscap,Web,Web 目录无敏感文件/目录索引,遍历 hosts/web_root,干净,无敏感文件,pass,中,,保持：仅放静态页
+O-03,oscap,漏洞,高危 CVE 数 = 0,本地 CVE 对照表匹配（cve_fallback 口径）,高危 2 个 / 总 5 个,高危 0,fail,高,F-01,升级 OpenSSH 到 9.6p1（消除 CVE-2024-6387 / CVE-2023-38408）
+O-04,oscap,网络,实验端口全部仅绑定 127.0.0.1,读 hosts/docker-compose.yml ports,4 个端口，仅回环=False,全部 127.0.0.1,fail,中,F-04,4 条端口映射统一加 127.0.0.1: 前缀
+O-05,oscap,系统,启用时间同步（chrony/ntp）,WSL: 检查 chronyd/ntpd,未安装时间同步服务,运行中,fail,低,,接受风险：WSL2 由宿主同步时钟；生产环境启用 chronyd
+O-06,oscap,审计,日志留存 ≥ 180 天,读 data/audit_policy.conf,retention_days=0,≥ 180,fail,中,F-04,audit_policy.conf 写 retention_days=180
+O-07,oscap,SSH,关闭 X11 转发,degraded:读 sshd_config,yes,no,fail,低,F-02,X11Forwarding no
+O-08,oscap,Web,HTTP Server 头不暴露版本,读 hosts/mock_services.py,lab-web/1.0,无版本号,fail,低,F-04,Server 头改为 lab-web（去掉 /1.0）并重启容器
+O-09,oscap,系统,内核版本 ≥ 5.15,WSL: uname -r,6.18.33.2-microsoft-standard-WSL2,≥ 5.15,pass,低,,满足
+O-10,oscap,供应链,软件包来源完整性校验（apt 签名）,离线环境探测,离线无 apt 源/无校验库,签名校验通过,fail,中,,接受风险：离线实验环境；生产环境启用 apt 签名校验 + 镜像哈希

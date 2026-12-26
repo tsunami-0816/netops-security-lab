@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-26 03:31:28",
+  "cases": [
+    {
+      "id": "A1",
+      "name": "office→dev ping",
+      "from": "ns-office",
+      "to": "10.10.20.10",
+      "probe": "ping",
+      "expect": "reachable",
+      "actual": "reachable",
+      "state": "reachable",
+      "blocked_by": null,
+      "pass": true,
+      "detail": "rtt min/avg/max/mdev = 0.853/0.853/0.853/0.000 ms"
+    },
+    {
+      "id": "A2",
+      "name": "office→guest ping",
+      "from": "ns-office",
+      "to": "10.10.30.10",
+      "probe": "ping",
+      "expect": "reachable",
+      "actual": "reachable",
+      "state": "reachable",
+      "blocked_by": null,
+      "pass": true,
+      "detail": "rtt min/avg/max/mdev = 0.608/0.608/0.608/0.000 ms"
+    },
+    {
+      "id": "A3",
+      "name": "dev→office ping",
+      "from": "ns-dev",
+      "to": "10.10.10.10",
+      "probe": "ping",
+      "expect": "reachable",
+      "actual": "reachable",
+      "state": "reachable",
+      "blocked_by": null,
+      "pass": true,
+      "detail": "rtt min/avg/max/mdev = 0.057/0.057/0.057/0.000 ms"
+    },
+    {
+      "id": "A4",
+      "name": "guest→dev ping（ACL 禁）",
+      "from": "ns-guest",
+      "to": "10.10.20.10",
+      "probe": "ping",
+      "expect": "blocked",
+      "actual": "blocked",
+      "state": "timeout",
+      "blocked_by": "timeout(DROP)",
+      "pass": true,
+      "detail": "rc=1 1 packets transmitted, 0 received, 100% packet loss, time 0ms"
+    },
+    {
+      "id": "A5",
+      "name": "guest→dev TCP:80（ACL 禁，须 DROP 超时）",
+      "from": "ns-guest",
+      "to": "10.10.20.10",
+      "probe": "tcp",
+      "expect": "blocked",
+      "actual": "blocked",
+      "state": "timeout",
+      "blocked_by": "timeout(DROP)",
+      "pass": true,
+      "detail": "rc=124(timeout)"
+    },
+    {
+      "id": "A6",
+      "name": "guest→dev HTTP（ACL 禁，须 DROP 超时）",
+      "from": "ns-guest",
+      "to": "10.10.20.10",
+      "probe": "http",
+      "expect": "blocked",
+      "actual": "blocked",
+      "state": "timeout",
+      "blocked_by": "timeout(DROP)",
+      "pass": true,
+      "detail": "curl_rc=28(timeout)"
+    }
+  ],
+  "connectivity": "6/6",
+  "acl_counters": {
+    "file": "evidence/l1_acl_counters.txt",
+    "at": "2026-12-26 03:31:26",
+    "rules": [
+      {
+        "pkts": 35,
+        "bytes": 2220,
+        "target": "DROP",
+        "proto": "all",
+        "in": "vlan30",
+        "out": "vlan20"
+      },
+      {
+        "pkts": 0,
+        "bytes": 0,
+        "target": "DROP",
+        "proto": "all",
+        "in": "vlan20",
+        "out": "vlan30"
+      },
+      {
+        "pkts": 12,
+        "bytes": 1008,
+        "target": "ACCEPT",
+        "proto": "all",
+        "in": "vlan10",
+        "out": "vlan20"
+      },
+      {
+        "pkts": 12,
+        "bytes": 1036,
+        "target": "ACCEPT",
+        "proto": "all",
+        "in": "vlan20",
+        "out": "vlan10"
+      },
+      {
+        "pkts": 5,
+        "bytes": 420,
+        "target": "ACCEPT",
+        "proto": "all",
+        "in": "vlan10",
+        "out": "vlan30"
+      },
+      {
+        "pkts": 5,
+        "bytes": 420,
+        "target": "ACCEPT",
+        "proto": "all",
+        "in": "vlan30",
+        "out": "vlan10"
+      }
+    ],
+    "drop_vlan30_to_vlan20_pkts": 35,
+    "hit": true,
+    "rules_complete": true,
+    "error": null
+  }
+}

@@ -1,0 +1,4 @@
+[inject] tmpfs(512k) 挂载到 /mnt/netlab_disk 并写满
+[detect] 再写 32k → rc=1
+[time] mode=inject case=disk-full seconds=0
+RESULT: PASS case=disk-full mode=inject

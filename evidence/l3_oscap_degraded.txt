@@ -1,0 +1,2 @@
+[checks] suite=oscap total=10 pass=2 fail=8 (degraded：lynis/oscap 未安装 → 本地只读探针)
+RESULT: PASS baseline_checks=10 fail=8

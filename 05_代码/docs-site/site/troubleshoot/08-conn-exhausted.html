@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>08 连接数打满 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html" class="on">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>排障 08 · 连接数打满</h1>
+<h2>现象</h2>
+<p>新连接超时或 <code>connection refused</code>；<code>ss -s</code> 显示 <code>TIME-WAIT</code> 爆量；服务端日志 <code>Too many open files</code>；<code>dmesg</code> 有 <code>nf_conntrack: table full</code>。</p>
+<h2>定位命令</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ss -s; ss -tan state time-wait | wc -l&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ulimit -n; cat /proc/sys/net/core/somaxconn&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;cat /proc/sys/net/netfilter/nf_conntrack_count /proc/sys/net/netfilter/nf_conntrack_max 2&gt;/dev/null&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -L FORWARD -n -v | head -20&quot;</code></pre>
+<h2>根因</h2>
+<ul><li>大量短连接不 keep-alive → TIME-WAIT 堆积；</li><li><code>nf_conntrack_max</code> 偏小被 iptables 规则打满；</li><li>单进程 fd 上限 <code>ulimit -n</code> 过小。</li></ul>
+<h2>恢复</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;sysctl -w net.netfilter.nf_conntrack_max=131072&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;sysctl -w net.ipv4.tcp_tw_reuse=1&quot;
+# 收紧规则（减少每包都进 conntrack 的宽规则），改完看计数：
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -L -n -v&quot;</code></pre>
+<h2>验证</h2>
+<pre><code>ss -s → TIME-WAIT 数量回落；nf_conntrack_count / max &lt; 70%
+py -3.11 05_代码/netlab/net_check.py → RESULT: PASS connectivity=6/6
+py -3.11 05_代码/scripts/health_check.py → core_ok=True</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

@@ -1,0 +1,5 @@
+# OpenVAS 跳过记录（2026-12-26 03:29:21）
+结果：未执行 OpenVAS 扫描（mode=skipped）
+原因：本地 docker 无 greenbone/openvas 镜像，离线环境无法从外网拉取（E-09 级）
+处置：按评审 P1-02 降级 → 执行 scripts/cve_fallback.py（本地 CVE 对照表），
+      产物 evidence/l3_cve_fallback.json，mode=local_cve_fallback，不得称作 OpenVAS 结果。

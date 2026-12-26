@@ -1,0 +1,16 @@
+# step2 选型探针（仅用于 G4 依赖可解性校验，非最终交付物；5A 以此为准落到 05_代码/requirements.txt）
+# 校验命令：py -3.11 scripts/dependency_checker.py projects/netops-security-lab --solve
+# 2026-12-26 第 8.5 步安全扫描：3 个钉版命中已知漏洞，已升到修复版本（证据 08.5_安全扫描/evidence/pip_audit_deps_after.json；台账 Q-013）
+#   pytest 8.3.3 → 9.0.3（PYSEC-2026-1845 / CVE-2025-71176）
+#   mkdocs-material 9.5.49 → 9.7.7（PYSEC-2026-3864 / CVE-2026-73295）
+#   pymdown-extensions 10.12 → 11.0.1（PYSEC-2026-1825 / PYSEC-2026-2999 / PYSEC-2026-3609 / PYSEC-2026-3654）
+
+# 校验/断言
+pytest==9.0.3
+openpyxl==3.1.5
+pyyaml==6.0.2
+
+# 资料站（MkDocs Material）
+mkdocs==1.6.1
+mkdocs-material==9.7.7
+pymdown-extensions==11.0.1

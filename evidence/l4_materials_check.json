@@ -1,0 +1,33 @@
+{
+  "ts": "2026-12-26 03:31:14",
+  "materials": 5,
+  "present": 5,
+  "missing": [],
+  "detail": {
+    "01_定级报告.md": {
+      "exists": true,
+      "chars": 1180,
+      "missing_keys": []
+    },
+    "02_安全管理制度.md": {
+      "exists": true,
+      "chars": 1476,
+      "missing_keys": []
+    },
+    "03_运维操作规程.md": {
+      "exists": true,
+      "chars": 1996,
+      "missing_keys": []
+    },
+    "04_应急预案.md": {
+      "exists": true,
+      "chars": 1357,
+      "missing_keys": []
+    },
+    "05_整改后复核记录.md": {
+      "exists": true,
+      "chars": 1625,
+      "missing_keys": []
+    }
+  }
+}

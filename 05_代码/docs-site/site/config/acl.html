@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>ACL 访问控制 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html" class="on">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>场景 · ACL 访问控制</h1>
+<h2>场景说明</h2>
+<p>策略（与 <code>netlab/netlab.sh</code> 的 acl 段逐条一致）：</p>
+<ul><li>访客 VLAN 30 → 研发 VLAN 20：<b>DROP</b>（正向 + 返向，双向禁止）；</li><li>办公 VLAN 10 ↔ 研发 VLAN 20、办公 VLAN 10 ↔ 访客 VLAN 30：显式 ACCEPT；</li><li>FORWARD 链<b>默认策略保持 ACCEPT</b>，靠上面 6 条显式规则表达意图（不设 <code>-P FORWARD DROP</code>，否则会把 A1 办公→研发 也拦死）。</li></ul>
+<p>落点：<code>ip netns exec ns-edge iptables</code>——Linux bridge 的 VLAN 间流量在 <code>ns-edge</code> 的三层转发路径上查 <code>ns-edge</code> 自己的 FORWARD 链。</p>
+<blockquote><b>坑（实测）</b>：规则必须写在 <code>ip netns exec ns-edge</code> 里；写在根命名空间完全不会命中（见 <code>ops/drill/acl-block.md</code>）。</blockquote>
+<h2>配置命令（幂等：先 <code>-C</code> 再 <code>-A</code>）</h2>
+<pre><code>ip netns exec ns-edge iptables -P FORWARD ACCEPT
+
+# ① 访客 VLAN30 → 研发 VLAN20：正向 + 返向 DROP
+ip netns exec ns-edge iptables -C FORWARD -i vlan30 -o vlan20 -j DROP || ip netns exec ns-edge iptables -A FORWARD -i vlan30 -o vlan20 -j DROP
+ip netns exec ns-edge iptables -C FORWARD -i vlan20 -o vlan30 -j DROP || ip netns exec ns-edge iptables -A FORWARD -i vlan20 -o vlan30 -j DROP
+
+# ② 办公 ↔ 研发、办公 ↔ 访客：显式放行（全协议）
+ip netns exec ns-edge iptables -C FORWARD -i vlan10 -o vlan20 -j ACCEPT || ip netns exec ns-edge iptables -A FORWARD -i vlan10 -o vlan20 -j ACCEPT
+ip netns exec ns-edge iptables -C FORWARD -i vlan20 -o vlan10 -j ACCEPT || ip netns exec ns-edge iptables -A FORWARD -i vlan20 -o vlan10 -j ACCEPT
+ip netns exec ns-edge iptables -C FORWARD -i vlan10 -o vlan30 -j ACCEPT || ip netns exec ns-edge iptables -A FORWARD -i vlan10 -o vlan30 -j ACCEPT
+ip netns exec ns-edge iptables -C FORWARD -i vlan30 -o vlan10 -j ACCEPT || ip netns exec ns-edge iptables -A FORWARD -i vlan30 -o vlan10 -j ACCEPT</code></pre>
+<blockquote><code>netlab.sh up</code> 会自动写入以上 6 条规则，一般不需要手工执行。</blockquote>
+<h2>验证</h2>
+<pre><code>py -3.11 05_代码/netlab/net_check.py    # 期望 RESULT: PASS connectivity=6/6 acl_drop_pkts=N（N≥1）
+cat evidence/l1_acl_counters.txt         # net_check 流量后抓的快照：-i vlan30 -o vlan20 -j DROP 的 pkts ≥ 1</code></pre>
+<ul><li><code>net_check.py</code> 的 A5（TCP:80）/ A6（HTTP）必须表现为<b>超时</b>（<code>rc=124</code> / <code>curl rc=28</code>）才算「被 DROP 拦」；若变成秒拒（<code>rc=1</code> / <code>curl rc=7</code>）说明 ACL 不生效。</li><li>流量前的全 0 快照在 <code>evidence/l1_acl_counters_before.txt</code>（<code>netlab.sh up</code> 时抓）。</li><li>抓包证据：<code>captures/s1_acl_drop.pcap</code>（被 DROP 的 SYN 无应答，客户端重传）。</li></ul>
+<h2>回滚</h2>
+<pre><code>ip netns exec ns-edge iptables -D FORWARD -i vlan30 -o vlan20 -j DROP
+ip netns exec ns-edge iptables -D FORWARD -i vlan20 -o vlan30 -j DROP
+ip netns exec ns-edge iptables -D FORWARD -i vlan10 -o vlan20 -j ACCEPT
+ip netns exec ns-edge iptables -D FORWARD -i vlan20 -o vlan10 -j ACCEPT
+ip netns exec ns-edge iptables -D FORWARD -i vlan10 -o vlan30 -j ACCEPT
+ip netns exec ns-edge iptables -D FORWARD -i vlan30 -o vlan10 -j ACCEPT
+# 或整网重建：
+NETLAB_DP=bridge bash 05_代码/netlab/netlab.sh reset</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

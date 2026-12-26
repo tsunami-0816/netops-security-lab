@@ -1,0 +1,47 @@
+{
+  "1": {
+    "result": "pass",
+    "at": "2026-12-25 11:44",
+    "note": "step_gate_check --step 1 rc=0；input_card_check 1 --strict rc=0"
+  },
+  "3": {
+    "result": "pass",
+    "at": "2026-12-25 11:55",
+    "note": "G3 架构闸 通过：P0=0；dependency_checker --solve rc=0（6 依赖 0 问题）；env_preflight --ports 8123,2221,2222,9392 rc=0（4 端口空闲，内存 4.1GB）；默认端口表 rc=1 仅因 6379/9000/9001 被别项目 rag-* 占用；C01–C11 指标→机制映射 11/11；JD must_have 7/8 真实落地+1 项部分（Windows/拆装文档化，已回流修订 C03）；无遗漏模块；P1×4 交第 4 步/5A 吸收"
+  },
+  "4": {
+    "result": "pass",
+    "at": "2026-12-25 12:02",
+    "note": "step_gate_check --step 4 rc=0（角色权限矩阵 §6 / 异常分支 §7 4-4 / 边界输入 §8 3-3）；input_card_check 4 --strict rc=0；design_impl_check --stage 4 rc=0（D-01~D-48 共 48 行，验收指标 C01–C11 全覆盖无悬空）；32 任务 T01–T32（关键 3 条：T01/T02/T11）；P1×4+P2×4 已吸收"
+  },
+  "5A": {
+    "result": "pass",
+    "at": "2026-12-25 12:27",
+    "note": ""
+  },
+  "5B": {
+    "result": "pass",
+    "at": "2026-12-25 12:33",
+    "note": ""
+  },
+  "5.5": {
+    "result": "pass",
+    "at": "2026-12-26 02:16",
+    "note": "R2 独立复核（Trae 自动化，2026-12-26 00:30）结论 🟢 通过：R1 的 A-1~A-4/B-1~B-5 全部闭环，无新增 P0/P1（新增 N-1 P2→Q-010、N-2 P3→Q-011）；Q-001/002/004/005/006/007/008 → verified"
+  },
+  "8.5": {
+    "result": "pass",
+    "at": "2026-12-26 03:28",
+    "note": "G8 安全闸通过：P0=0、P1=0 清零（Q-013 依赖漏洞已升版复扫 0 漏洞 verified；Q-014/Q-015 P3 deferred）；secrets/SAST 0 命中；pip-audit 3 清单 0 漏洞；渗透 8 项实测有结果"
+  },
+  "9": {
+    "result": "pass",
+    "at": "2026-12-26 03:32",
+    "note": "AI 预走 32 用例 PASS（node 渠道，非验收结论）；未覆盖维度已写；台账 open P0/P1=0；C01–C11 全达标；验收结论：通过，放行第 10 步"
+  },
+  "10.0": {
+    "result": "pass",
+    "at": "2026-12-26 03:59",
+    "note": "workflow_completion_check --stage 10 全绿 26/26（rc=0，🟡 看板一致性=未闭环提示属预期）；--stage full 按段位门禁留到 10.6/11 与看板闭环后复跑（4 项红=10.6 两文件+step11 报告+看板闭环）"
+  }
+}

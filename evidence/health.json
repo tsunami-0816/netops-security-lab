@@ -1,0 +1,50 @@
+{
+  "ts": "2026-12-26 03:31:29",
+  "items": 8,
+  "up": 8,
+  "down": 0,
+  "degraded": 0,
+  "core_ok": true,
+  "checks": [
+    {
+      "name": "netns4",
+      "status": "UP",
+      "detail": "4/4 ['ns-office', 'ns-dev', 'ns-guest', 'ns-edge']"
+    },
+    {
+      "name": "datapath",
+      "status": "UP",
+      "detail": "datapath=datapath=kernel (ovs)"
+    },
+    {
+      "name": "dnsmasq_x3",
+      "status": "UP",
+      "detail": "running: 3 进程"
+    },
+    {
+      "name": "sshd_2221",
+      "status": "UP",
+      "detail": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5"
+    },
+    {
+      "name": "sshd_2222",
+      "status": "UP",
+      "detail": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5"
+    },
+    {
+      "name": "docs_8123",
+      "status": "UP",
+      "detail": "HTTP/1.0 200 OK"
+    },
+    {
+      "name": "nmap",
+      "status": "UP",
+      "detail": "D:\\Nmap\\nmap.exe"
+    },
+    {
+      "name": "docker_hosts",
+      "status": "UP",
+      "detail": "netops-host2-db,netops-host1-web"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# step5B 前端/资料站开发输入卡（G1/G2 · 本项目「前端」= 资料站 docs-site，纯静态站 + 本地检索，非 SPA）
+step: "5B"
+project: netops-security-lab
+updated_at: "2026-12-25"
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 03_评审报告/第一轮架构评审报告.md
+  - 04_任务拆解与开发规范.md
+  - 05_代码/_后端开发实现文档.md
+  - _设计实施映射表.md
+arch_ref: "02_架构设计/第一轮技术架构设计文档.md#3（L5 资料站）/ #11（D-17、D-32~D-39、D-41、D-42）"
+d_list_range: D-17, D-32..D-39, D-41, D-42
+mapping_table: _设计实施映射表.md
+tasks:
+  - {task_id: T24, desc: "资料站骨架：mkdocs.yml（Material，三层导航，language zh，strict）+ docs/index.md", risk: 中, criterion_ref: C07}
+  - {task_id: T25, desc: "四本手册：install(7) / config(5) / troubleshoot(8) / ops(5 含 4 篇演练)", risk: 高, criterion_ref: C07}
+  - {task_id: T26, desc: "reference 4 篇 + changelog.md（v1.0.0 对齐 data/change_log.csv）+ site_build.py 降级静态站 + check_site.py 检索 10/10", risk: 高, criterion_ref: C07}
+mock_policy:
+  - "无 Mock：资料站为纯静态文件，数据源为 05_代码/** 与 data/** 的实测产物；未在本机验证的外部命令（chrony/dnsmasq/openssl/Windows Server 2019）在页内显式标注「真机/文档化」。"
+  - "mkdocs-material 离线未装 → site_build.py（Python 标准库）降级静态站 + search_index.json；页面与证据如实标注降级。"
+
+mock_ref: "05_代码/README.md#降级与诚实边界"
+ports:
+  docs: 8123
+  ssh_host1: 2221
+  ssh_host2: 2222
+  web_host1: 8081
+  mysql_host2: 3317
+  openvas: 9392
+scope:
+  files_in_scope:
+    - "05_代码/docs-site/**"
+    - "05_代码/frontend/input_card.yaml"
+    - "05_代码/frontend/_前端开发实现文档.md"
+    - "05_代码/scripts/site_build.py"
+    - "05_代码/scripts/check_site.py"
+    - "05_代码/make.py"
+    - "05_代码/tests/**"
+    - "05_代码/README.md"
+    - "evidence/l5_*"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "01_项目基线说明书.md"
+    - "04_任务拆解与开发规范.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "prompts/**"
+    - "scripts/**"
+    - "05_代码/netlab/**"
+    - "05_代码/hosts/**"
+    - "05_代码/scans/**"
+    - "data/**"
+    - "_项目状态.md"
+limits:
+  max_files: 45
+  max_attempts: 3
+  timeout_min: 300
+note: "设计模式=普通（跳过精修：不出三版发散、不产设计精修记录）；验收判据 = site_build.py 31/31 页 + HTTP 200 + check_site.py site_search=10/10 version_aligned=True。"

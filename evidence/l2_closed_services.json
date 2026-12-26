@@ -1,0 +1,48 @@
+{
+  "ts": "2026-12-26 03:29:13",
+  "systemd": true,
+  "degraded": "WSL 无 systemd（或 unit 未安装）→ 记录 absent，不实际停服务",
+  "items": [
+    {
+      "service": "cups",
+      "state": "absent"
+    },
+    {
+      "service": "bluetooth",
+      "state": "absent"
+    },
+    {
+      "service": "avahi-daemon",
+      "state": "absent"
+    },
+    {
+      "service": "snapd",
+      "state": "disabled"
+    },
+    {
+      "service": "ModemManager",
+      "state": "absent"
+    },
+    {
+      "service": "whoopsie",
+      "state": "absent"
+    },
+    {
+      "service": "apport",
+      "state": "disabled"
+    },
+    {
+      "service": "rpcbind",
+      "state": "absent"
+    },
+    {
+      "service": "unattended-upgrades",
+      "state": "disabled"
+    },
+    {
+      "service": "isc-dhcp-server",
+      "state": "absent"
+    }
+  ],
+  "closed_or_absent": 10
+}

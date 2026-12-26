@@ -1,0 +1,10 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\netlab\net_check.py
+  [PASS] A1 office→dev ping: expect=通 actual=通 (rtt min/avg/max/mdev = 2.525/2.525/2.525/0.000 ms)
+  [PASS] A2 office→guest ping: expect=通 actual=通 (rtt min/avg/max/mdev = 2.921/2.921/2.921/0.000 ms)
+  [PASS] A3 dev→office ping: expect=通 actual=通 (rtt min/avg/max/mdev = 0.055/0.055/0.055/0.000 ms)
+  [PASS] A4 guest→dev ping（ACL 禁）: expect=不通 actual=不通 (rc=1 1 packets transmitted, 0 received, 100% packet loss, ti) [timeout(DROP)]
+  [PASS] A5 guest→dev TCP:80（ACL 禁，须 DROP 超时）: expect=不通 actual=不通 (rc=124(timeout)) [timeout(DROP)]
+  [PASS] A6 guest→dev HTTP（ACL 禁，须 DROP 超时）: expect=不通 actual=不通 (curl_rc=28(timeout)) [timeout(DROP)]
+  [ACL 计数] rules=6 complete=True drop(vlan30→vlan20) pkts=21 hit=True → evidence/l1_acl_counters.txt
+RESULT: PASS connectivity=6/6 acl_drop_pkts=21
+[make] target=check exit=0

@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>变更记录 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html" class="on">变更记录</a></nav><article><h1>变更记录（changelog）</h1>
+<blockquote>版本号与 <code>data/change_log.csv</code> 的「编号」一一对应。当前版本：<b>v1.0.0</b>。</blockquote>
+<h2>v1.0.0（2026-12-25）— 首版交付</h2>
+<table><tr><th>版本/编号</th><th>变更内容</th><th>变更人</th><th>关联</th><th>结果</th></tr><tr><td>v1.0.0 · CHG-01</td><td>初始化 L1 实验拓扑：4 个 netns（ns-office/ns-dev/ns-guest/ns-edge）+ bridge <code>br-core</code>（VLAN 10/20/30）+ <code>ns-edge</code> 路由/ACL（NAT 降级未生效）</td><td>运维组</td><td>T03-T05 / D-01~D-05</td><td>成功</td></tr><tr><td>CHG-02</td><td>网桥 VLAN 配置修复：<code>vlan_default_pvid 0</code>；端口先 UP 再 <code>del vid 1</code> 再设 PVID；trunk 逐 VID 添加（net_check 3/6→6/6）</td><td>网络组</td><td>T03 / D-03</td><td>成功</td></tr><tr><td>CHG-03</td><td>L2 主机容器上架：netops-host1-web（2221/8081）、netops-host2-db（2222/3317；3307 被占顺延）</td><td>运维组</td><td>T11 / D-12, D-13</td><td>成功</td></tr><tr><td>CHG-04</td><td>L3 端口扫描与基线：Nmap 4 端口；lynis/OpenSCAP 降级本地探针 20 项（fail 17）</td><td>安全组</td><td>T17-T19 / D-19~D-22</td><td>成功</td></tr><tr><td>CHG-05</td><td>应用 P0 整改 F-01~F-05：OpenSSH 9.6p1、sshd 加固、关服务 10/10、策略文件/端口回环、INPUT DROP</td><td>运维组</td><td>T21 / D-24</td><td>成功</td></tr><tr><td>CHG-06</td><td>整改后重建容器：banner OpenSSH 9.6p1、MySQL 8.0.41、端口仅 127.0.0.1</td><td>运维组</td><td>T21 / D-24</td><td>成功</td></tr><tr><td>CHG-07</td><td>等保 5 份材料 + 差距分析 12 项 + 整改建议 12 项</td><td>安全组</td><td>T23 / D-26~D-31</td><td>成功</td></tr><tr><td>CHG-08</td><td>运维台账建账（<code>data/change_log.csv</code>）并登记 CHG-01~CHG-08</td><td>运维组</td><td>T28 / D-42</td><td>成功</td></tr></table>
+<h3>本版本新增资料站（v1.0.0）</h3>
+<ul><li><code>05_代码/docs-site/</code>：31 篇文档（安装 7 / 配置 5 / 排障 8 / 运维 5 / 参考 4 / 首页 + 变更记录）+ <code>mkdocs.yml</code>（Material，三层导航，<code>strict: true</code>）。</li><li><code>05_代码/scripts/site_build.py</code>（降级静态站 + <code>search_index.json</code>）、<code>scripts/check_site.py</code>（检索 10/10 校验）。</li><li>版本对齐校验：<code>data/change_log.csv</code> 8 行 ↔ 本页 CHG-01~CHG-08。</li></ul>
+<h2>回滚</h2>
+<p>资料站为纯静态文件，回滚 = <code>git checkout</code> 或删除 <code>docs-site/site/</code> 重新构建；不影响被测环境。</p><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

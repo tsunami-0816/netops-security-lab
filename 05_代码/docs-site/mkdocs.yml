@@ -1,0 +1,74 @@
+# netops-security-lab 资料站 · MkDocs Material 配置（三层导航：产品 → 版本 → 场景）
+# 版本号：与 docs/changelog.md 及 data/change_log.csv 对齐（v1.0.0）
+site_name: NetOps 安全实训室 · 资料站
+site_description: 等保 2.0 二级实训环境 netops-security-lab 的安装 / 配置 / 排障 / 运维手册
+site_url: http://127.0.0.1:8123/
+site_dir: site
+docs_dir: docs
+strict: true
+use_directory_urls: false
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight
+
+extra:
+  version: v1.0.0
+  project: netops-security-lab
+  site_build: "py -3.11 05_代码/scripts/site_build.py"
+  site_check: "py -3.11 05_代码/scripts/check_site.py"
+
+# 三层导航：①产品（本实训室）→ ②版本（v1.0.0）→ ③场景（安装/配置/排障/运维/参考/变更）
+nav:
+  - 首页: index.md
+  - 安装手册:
+      - 安装总览: install/index.md
+      - 环境准备: install/env-prep.md
+      - 依赖安装: install/deps-install.md
+      - 主机搭建: install/host-setup.md
+      - Windows Server 2019 差异说明: install/windows-server-2019.md
+      - 硬件拆装与上架规范: install/hardware-disassembly.md
+      - 云主机接入: install/cloud-host.md
+  - 配置手册:
+      - 配置总览: config/index.md
+      - VLAN 与 Trunk: config/vlan.md
+      - 路由与 NAT: config/routing.md
+      - ACL 访问控制: config/acl.md
+      - DHCP 与 DNS: config/dhcp-dns.md
+  - 排障手册:
+      - 01 VLAN 不通: troubleshoot/01-vlan-not-connected.md
+      - 02 路由环路: troubleshoot/02-route-loop.md
+      - 03 DNS 失败: troubleshoot/03-dns-failure.md
+      - 04 磁盘满: troubleshoot/04-disk-full.md
+      - 05 端口被拦: troubleshoot/05-port-blocked.md
+      - 06 时间漂移: troubleshoot/06-time-drift.md
+      - 07 证书过期: troubleshoot/07-cert-expired.md
+      - 08 连接数打满: troubleshoot/08-conn-exhausted.md
+  - 运维手册:
+      - 巡检清单（日/周/月）: ops/inspection-checklist.md
+      - 演练 · VLAN 不匹配: ops/drill/vlan-mismatch.md
+      - 演练 · 路由环路: ops/drill/route-loop.md
+      - 演练 · 磁盘满: ops/drill/disk-full.md
+      - 演练 · ACL 误拦: ops/drill/acl-block.md
+  - 参考:
+      - 写作规范: reference/style-guide.md
+      - 术语表与缩略语: reference/glossary.md
+      - 信息架构与扩展方案: reference/information-architecture.md
+      - TCP/IP 基础速查: reference/tcpip-basics.md
+  - 变更记录: changelog.md

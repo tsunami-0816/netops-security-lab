@@ -1,0 +1,6 @@
+# netops-security-lab · 05_代码 运行时第三方依赖
+# 其余模块只用 Python 3.11 标准库（subprocess/json/csv/socket/struct/http.server 等）。
+# 实测第三方 import：openpyxl（scripts/build_risk_list.py、build_rectification.py、merge_baseline.py 等读写 xlsx）。
+# 安装：py -3.11 -m pip install -r 05_代码/requirements.txt
+# 安全扫描：第 8.5 步 pip-audit -r 05_代码/requirements.txt 结果 0 漏洞（08.5_安全扫描/evidence/pip_audit_runtime.json）
+openpyxl==3.1.5

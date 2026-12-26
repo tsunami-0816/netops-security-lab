@@ -1,0 +1,12 @@
+# netops-security-lab 主机镜像（D-12 / D-13 · T11）
+# 说明：离线环境 docker 只有 python:3.11-slim 等本地镜像，无 ubuntu:22.04、也拉不到 openssh-server。
+#   → 用 python:3.11-slim 承载「最小协议应答器」mock_services.py：SSH 版本 banner / HTTP / MySQL 握手。
+#   MOCK: 替代真实 openssh-server + nginx + mysql；上线前替换为 openssh-server / nginx:1.27-alpine / mysql:8 镜像。
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1
+WORKDIR /opt/host
+COPY mock_services.py /opt/host/mock_services.py
+COPY sshd_config /opt/host/sshd_config
+COPY web_root /opt/host/web_root
+EXPOSE 22 80 3306
+CMD ["python3", "/opt/host/mock_services.py"]

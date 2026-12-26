@@ -1,0 +1,40 @@
+﻿=== CASE vlan-mismatch INJECT ===
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+[time] mode=inject case=vlan-mismatch seconds=2
+RESULT: PASS case=vlan-mismatch mode=inject
+[make] target=drill exit=0
+=== CASE vlan-mismatch FIX ===
+rtt min/avg/max/mdev = 1.000/1.000/1.000/0.000 ms
+[time] mode=fix case=vlan-mismatch seconds=0
+RESULT: PASS case=vlan-mismatch mode=fix
+[make] target=drill exit=0
+=== CASE acl-block INJECT ===
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+[time] mode=inject case=acl-block seconds=1
+RESULT: PASS case=acl-block mode=inject
+[make] target=drill exit=0
+=== CASE acl-block FIX ===
+rtt min/avg/max/mdev = 1.939/1.939/1.939/0.000 ms
+[time] mode=fix case=acl-block seconds=0
+RESULT: PASS case=acl-block mode=fix
+[make] target=drill exit=0
+=== CASE route-loop INJECT ===
+[detect] 判定通过：rc=1 且输出含 'Time to live exceeded'（TTL 耗尽=环路特征）
+[time] mode=inject case=route-loop seconds=0
+RESULT: PASS case=route-loop mode=inject
+[make] target=drill exit=0
+=== CASE route-loop FIX ===
+[verify] ns-dev ip_forward=0（预期 0）
+[time] mode=fix case=route-loop seconds=0
+RESULT: PASS case=route-loop mode=fix
+[make] target=drill exit=0
+=== CASE disk-full INJECT ===
+0 bytes copied, 6.9151e-05 s, 0.0 kB/s
+[time] mode=inject case=disk-full seconds=0
+RESULT: PASS case=disk-full mode=inject
+[make] target=drill exit=0
+=== CASE disk-full FIX ===
+[verify] 卸载后写探针 8k → rc=0（预期 0）
+[time] mode=fix case=disk-full seconds=0
+RESULT: PASS case=disk-full mode=fix
+[make] target=drill exit=0

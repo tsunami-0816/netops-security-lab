@@ -1,0 +1,88 @@
+# step5A 后端/数据开发输入卡（G1/G2 · 本项目的「后端/数据」= 05_代码/ 下的脚本与数据管线，非 HTTP 服务）
+step: "5A"
+project: netops-security-lab
+updated_at: "2026-12-25"
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 03_评审报告/第一轮架构评审报告.md
+  - 04_任务拆解与开发规范.md
+  - 04_任务拆解与开发规范.md.input_card.yaml
+  - 01_项目基线说明书.md
+  - _设计实施映射表.md
+arch_ref: "02_架构设计/第一轮技术架构设计文档.md#3（L1–L6）/ #5（非 HTTP 命令契约 E01–E10）"
+d_list_range: D-01..D-48
+mapping_table: _设计实施映射表.md
+tasks:
+  - {task_id: T01, desc: "公共工程骨架 make.py + Makefile 薄封装", risk: 关键, criterion_ref: C10}
+  - {task_id: T02, desc: "WSL 依赖 install_deps.sh + ovs_detect.sh 三级 datapath 探测", risk: 关键, criterion_ref: C10}
+  - {task_id: T03, desc: "netlab.sh up/down/reset/status：4 netns + veth + bridge/OVS + VLAN access/trunk", risk: 高, criterion_ref: C01}
+  - {task_id: T04, desc: "ns-edge 静态路由 + iptables MASQUERADE NAT", risk: 高}
+  - {task_id: T05, desc: "ACL 正/返向 DROP + 计数器快照 l1_acl_counters.txt", risk: 高, criterion_ref: C02}
+  - {task_id: T06, desc: "dnsmasq ×3 配置（池 10.10.X.100-200 + *.lab.local）", risk: 高}
+  - {task_id: T07, desc: "net_check.py 6 条断言 + reset 计时 ≤30s", risk: 高, criterion_ref: C01,C02}
+  - {task_id: T08, desc: "tcpdump 3 场景抓包 → captures/*.pcap + SUMMARY.md", risk: 中}
+  - {task_id: T09, desc: "net_math_check.py + math_cases.json 15 条", risk: 低}
+  - {task_id: T10, desc: "cmd_ref 两份命令对照表（ovs-netns / cisco-h3c）", risk: 低}
+  - {task_id: T11, desc: "host1/host2 主机容器 Dockerfile.host + docker-compose.yml + sshd_config", risk: 关键, criterion_ref: C03}
+  - {task_id: T12, desc: "第 3 台 Linux（WSL）探测 + check_hosts.py 3 路探测 → m2_ssh_wsl.txt", risk: 中, criterion_ref: C03}
+  - {task_id: T13, desc: "win_audit_readonly.ps1 只读核查 → m2_win_readonly_audit.*", risk: 中, criterion_ref: C03}
+  - {task_id: T14, desc: "cloud_host.py 生命周期模拟（非真实云账号）", risk: 中}
+  - {task_id: T16, desc: "close_services.sh 关闭 ≥8 项非必要服务 + 前后端口对比", risk: 高, criterion_ref: C03}
+  - {task_id: T17, desc: "Nmap 端口+版本扫描 run_nmap.sh + parse_nmap.py", risk: 高, criterion_ref: C04}
+  - {task_id: T18, desc: "OpenVAS 实测失败降级 cve_fallback.py + data/cve_table.json", risk: 高, criterion_ref: C04}
+  - {task_id: T19, desc: "lynis/OpenSCAP 基线核查（不可装→降级本地探针）+ merge_baseline.py → data/baseline_checks.csv", risk: 高, criterion_ref: C05}
+  - {task_id: T20, desc: "build_risk_list.py → data/risk_items.xlsx + .md（8 字段 ≥12 条 三级）", risk: 高, criterion_ref: C04,C11}
+  - {task_id: T21, desc: "apply_fixes.sh P0 整改 + recheck.py 复核 → data/rectification.xlsx", risk: 高, criterion_ref: C05,C11}
+  - {task_id: T22, desc: "log_timeline.py 日志采集与时间线切片", risk: 中}
+  - {task_id: T23, desc: "等保 5 份材料 + build_gap_analysis.py + build_rectification.py + check_materials.py", risk: 高, criterion_ref: C06,C11}
+  - {task_id: T27, desc: "fault_inject.sh 4 类故障注入/恢复 + data/fault_drills.json（mttr ≤15min）", risk: 高, criterion_ref: C08}
+  - {task_id: T28, desc: "运维台账 data/change_log.csv", risk: 低}
+  - {task_id: T29, desc: "health_check.py 8 项 → evidence/health.json", risk: 中, criterion_ref: C10}
+  - {task_id: T30, desc: "pytest 测试集 ≥22 条（5A 部分：isolation/math/materials/hosts/docs_cmds）", risk: 高, criterion_ref: C09}
+  - {task_id: T31, desc: "collect_evidence.py → evidence/index.md（按 C01–C11 分组）", risk: 中}
+  - {task_id: T32, desc: "05_代码/README.md（架构图/目录/一键命令/端口表/诚实边界/降级说明）", risk: 低}
+mock_policy:
+  - "Mock 仅替代离线不可得的外部依赖：docker 内无真实 sshd（python:3.11-slim 镜像离线装不了 openssh-server）→ hosts/mock_services.py 提供 SSH 版本 banner/HTTP/MySQL 握手的最小协议应答，代码内带 # MOCK: 注释；上线替换为真实 openssh-server/nginx/mysql 容器。"
+  - "OpenVAS 镜像离线不可拉取 → scripts/cve_fallback.py + data/cve_table.json 本地 CVE 匹配，不伪称 OpenVAS 结果。"
+  - "lynis/openscap 未装 → scans/parse_lynis.py 的本地只读探针，不改系统、仅采集真实文件/守卫状态；docs 中如实标注 degraded。"
+  - "云主机 cloud_host.py 为容器模拟，不连接任何真实云账号。"
+ports:
+  docs: 8123
+  ssh_host1: 2221
+  ssh_host2: 2222
+  web_host1: 8081
+  mysql_host2: 3307
+  openvas: 9392
+scope:
+  files_in_scope:
+    - "05_代码/netlab/**"
+    - "05_代码/hosts/**"
+    - "05_代码/scans/**"
+    - "05_代码/captures/**"
+    - "05_代码/scripts/**"
+    - "05_代码/tests/**"
+    - "05_代码/_keys/**"
+    - "05_代码/Makefile"
+    - "05_代码/make.py"
+    - "05_代码/README.md"
+    - "05_代码/input_card.yaml"
+    - "05_代码/_后端开发实现文档.md"
+    - "data/**"
+    - "evidence/**"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "01_项目基线说明书.md"
+    - "04_任务拆解与开发规范.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "prompts/**"
+    - "scripts/**"
+    - "05_代码/docs-site/**"
+    - "_项目状态.md"
+limits:
+  max_files: 110
+  max_attempts: 3
+  timeout_min: 600
+note: "本项目接口形态=非 HTTP（命令契约 + 纯静态站），无 OpenAPI；后端口径 = 05_代码/ 下的运维/扫描/数据脚本。5B 负责 docs-site/**、scripts/check_site.py、evidence/l5_*。"

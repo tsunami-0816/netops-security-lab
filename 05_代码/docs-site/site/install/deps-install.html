@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>依赖安装 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html" class="on">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>依赖安装（五段结构）</h1>
+<h2>1. 前置检查</h2>
+<table><tr><th>依赖</th><th>侧</th><th>是否可离线</th><th>说明</th></tr><tr><td>Python 3.11 + openpyxl 3.1.5 + pytest 8.3.3</td><td>Windows</td><td>是</td><td>本机已装</td></tr><tr><td>Docker 镜像 <code>python:3.11-slim</code>、<code>netops-lab-host:1.0</code></td><td>Windows/Docker</td><td>是</td><td>本机已有</td></tr><tr><td>iproute2 / iptables / tcpdump / bridge-utils(或 ip)</td><td>WSL</td><td>是</td><td>Ubuntu-22.04 自带</td></tr><tr><td>Nmap</td><td>Windows</td><td>是</td><td><code>D:\Nmap\nmap.exe</code></td></tr><tr><td>mkdocs-material</td><td>—</td><td><b>否</b>（离线）</td><td>未装 → 降级自写 <code>site_build.py</code></td></tr><tr><td>lynis / oscap / OpenVAS / dnsmasq / ovs-vsctl</td><td>WSL</td><td><b>否</b></td><td>均未装 → 降级（见下）</td></tr></table>
+<h2>2. 步骤</h2>
+<pre><code>py -3.11 05_代码/make.py deps        # 列出依赖状态（只读）
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;bash 05_代码/netlab/install_deps.sh&quot;   # 缺啥列啥，不联网</code></pre>
+<h2>3. 验证</h2>
+<ul><li>Python 包：<code>py -3.11 -c &quot;import openpyxl,pytest;print(openpyxl.__version__,pytest.__version__)&quot;</code> → <code>3.1.5 8.3.3</code></li><li>单测：<code>py -3.11 -m pytest 05_代码/tests -q</code> → <code>31 passed</code></li></ul>
+<h2>4. 常见错误与降级登记</h2>
+<table><tr><th>缺口</th><th>降级</th><th>证据文件</th></tr><tr><td>mkdocs-material 未装</td><td><code>site_build.py</code> 标准库静态站 + <code>search_index.json</code></td><td><code>evidence/l5_site_build.txt</code></td></tr><tr><td>OpenVAS 无镜像</td><td><code>cve_fallback.py</code> 本地 CVE 表（mode=local_cve_fallback）</td><td><code>evidence/l3_openvas_skipped.txt</code></td></tr><tr><td>lynis 未装</td><td><code>scans/_checks.py</code> 本地只读探针 L-01~L-10</td><td><code>evidence/l3_lynis_degraded.txt</code></td></tr><tr><td>oscap 未装</td><td>同上，O-01~O-10 口径</td><td><code>evidence/l3_oscap_degraded.txt</code></td></tr><tr><td>dnsmasq 未装</td><td>只落配置文件，不对抗</td><td><code>evidence/health.json</code>（degraded=1）</td></tr><tr><td>nmap 不在 WSL</td><td>Windows 侧 <code>parse_nmap.py --scan</code></td><td><code>evidence/l3_nmap_summary.json</code></td></tr></table>
+<h2>5. 回滚</h2>
+<pre><code>bash 05_代码/netlab/install_deps.sh --undo   # 无写入操作时为 no-op</code></pre>
+<p>不联网安装任何包；<code>install_deps.sh</code> 只报告，不改系统包状态。</p><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

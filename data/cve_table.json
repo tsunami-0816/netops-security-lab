@@ -1,0 +1,12 @@
+{
+  "mode": "local_cve_fallback",
+  "note": "OpenVAS（docker 9392）镜像离线拉取不到 → 按评审 P1-02 降级：用本地 CVE 对照表按产品+版本做区间匹配。本文件是「本地对照表」，不是 OpenVAS 扫描结果，输出中不得出现 OpenVAS 结果字样。",
+  "updated_at": "2026-12-25",
+  "entries": [
+    {"product": "openssh", "vuln_below": "9.0", "cve": "CVE-2024-6387", "cvss": 9.8, "severity": "高", "title": "regreSSHion：sshd 信号处理器竞争 → 未认证远程 root RCE", "fix": "升级 OpenSSH ≥ 9.8p1，或临时 LimitLoginRate 缓解"},
+    {"product": "openssh", "vuln_below": "9.6", "cve": "CVE-2023-48795", "cvss": 5.9, "severity": "中", "title": "Terrapin：前缀截断攻击可削弱 SSH 通道完整性", "fix": "升级 OpenSSH ≥ 9.6p1"},
+    {"product": "openssh", "vuln_below": "9.3", "cve": "CVE-2023-38408", "cvss": 9.8, "severity": "高", "title": "ssh-agent PKCS#11 转发远程代码执行", "fix": "升级 OpenSSH ≥ 9.3p2，关闭 Agent 转发"},
+    {"product": "mysql", "vuln_below": "8.0.40", "cve": "CVE-2024-20961", "cvss": 4.9, "severity": "中", "title": "MySQL Server 优化器组件拒绝服务", "fix": "升级 MySQL ≥ 8.0.40"},
+    {"product": "mysql", "vuln_below": "8.0.41", "cve": "CVE-2025-21490", "cvss": 4.9, "severity": "中", "title": "MySQL Server InnoDB 拒绝服务", "fix": "升级 MySQL ≥ 8.0.41 并限制 3306 暴露面"}
+  ]
+}

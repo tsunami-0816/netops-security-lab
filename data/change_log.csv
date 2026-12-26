@@ -1,0 +1,9 @@
+编号,日期,变更内容,变更人,关联任务/工单,影响范围,回滚方案,结果
+CHG-01,2026-12-25,初始化 L1 实验拓扑：4 netns + bridge br-core（VLAN 10/20/30）+ ns-edge 路由/NAT/ACL,运维组,T03-T05 / D-01~D-05,L1 网络实验环境,netlab.sh down,成功
+CHG-02,2026-12-25,网桥 VLAN 配置修复：建桥加 vlan_default_pvid 0；veth 端口先 del vid 1 再设 pvid；trunk 逐 vid 添加,网络组,T03 / D-03,L1 连通性（net_check 3/6→6/6）,git 回退 netlab.sh 后 reset,成功
+CHG-03,2026-12-25,L2 主机容器上架：netops-host1-web（2221/8081）、netops-host2-db（2222/3317；3307 被占顺延）,运维组,T11 / D-12,D-13,L2 主机,hosts-down,成功
+CHG-04,2026-12-25,L3 端口扫描与基线：Nmap 扫 4 端口；lynis/OpenSCAP 降级为本地探针 20 项（fail 17）,安全组,T17-T19 / D-19~D-22,L3 安全评估,删除 evidence/l3_* 重跑,成功
+CHG-05,2026-12-25,应用 P0 整改 F-01~F-05：OpenSSH 9.6p1、sshd 加固、关服务、策略文件/端口回环、INPUT DROP,运维组,T21 / D-24,host1/host2/WSL 宿主,apply_fixes.sh --rollback + docker compose up -d --build,成功
+CHG-06,2026-12-25,整改后重建主机容器（docker compose up -d --build）：banner 9.6p1、MySQL 8.0.41、端口仅 127.0.0.1,运维组,T21 / D-24,L2 主机,回滚 backup 后重建,成功
+CHG-07,2026-12-25,等保 5 份材料落盘 + 差距分析 12 项 + 整改建议 12 项,安全组,T23 / D-26~D-31,L4 材料与台账,git 回退 data/materials,成功
+CHG-08,2026-12-25,运维台账建账（data/change_log.csv）并按变更流水登记 CHG-01~CHG-08,运维组,T28 / D-42,运维台账,清空文件重建,成功

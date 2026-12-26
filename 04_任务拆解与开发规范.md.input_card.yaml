@@ -1,0 +1,209 @@
+# step4 任务拆解与开发规范输入卡（G1/G2）
+step: "4"
+project: netops-security-lab
+updated_at: "2026-12-25"
+sources:
+  - 02_架构设计/第一轮技术架构设计文档.md
+  - 03_评审报告/第一轮架构评审报告.md
+  - 01_项目基线说明书.md
+  - 00_JD对账表.md
+  - 00_原始项目描述.md
+arch_ref: "02_架构设计/第一轮技术架构设计文档.md#11（设计要素与端到端链路清单 D-01~D-48）"
+d_list_range: D-01..D-48
+d_item_count: 48
+mapping_table: _设计实施映射表.md
+tasks:
+  - task_id: T01
+    desc: "公共工程骨架：make.py 统一入口（子命令路由 / RESULT: PASS-FAIL 行 / 错误码 E-01~E-10 / 退出码）+ Makefile 薄封装"
+    risk: 关键
+    criterion_ref: C10
+  - task_id: T02
+    desc: "WSL 依赖安装 install_deps.sh（openvswitch-switch/dnsmasq/nmap/lynis/oscap/openssh-server，--check 只查）+ ovs_detect.sh 三级 datapath 探测"
+    risk: 关键
+    criterion_ref: C10
+  - task_id: T03
+    desc: "netlab.sh up/down/reset/status：4 netns + veth 对 + OVS br-core + VLAN access tag 10/20/30 与 ns-edge trunk 10,20,30"
+    risk: 高
+    criterion_ref: C01
+  - task_id: T04
+    desc: "ns-edge 边界路由：ip_forward + 3 条静态路由 + iptables MASQUERADE NAT（无外网只 WARN）"
+    risk: 高
+    criterion_ref: "—"
+  - task_id: T05
+    desc: "ACL：FORWARD 访客 vlan30→研发 vlan20 正向+返向 DROP（iptables -C 幂等），VLAN10↔VLAN20 放行，计数器快照 l1_acl_counters.txt"
+    risk: 高
+    criterion_ref: C02
+  - task_id: T06
+    desc: "dnsmasq ×3（vlan10/20/30.conf：池 10.10.X.100-200 + *.lab.local；--pid-file 后台起停，不依赖 systemd）"
+    risk: 高
+    criterion_ref: "—"
+  - task_id: T07
+    desc: "net_check.py 6 条连通/隔离断言 + net-reset 计时（l1_reset_timing.json ≤30s、l1_connectivity_BEFORE.json 6/6）"
+    risk: 高
+    criterion_ref: C01,C02
+  - task_id: T08
+    desc: "tcpdump 3 场景抓包（ARP 失败/TCP 重传/DNS 超时）→ pcap ×3 + captures/SUMMARY.md 摘要"
+    risk: 中
+    criterion_ref: "—"
+  - task_id: T09
+    desc: "net_math_check.py + math_cases.json 15 条（掩码/路由最长前缀/NAT 各 5）+ TCP/IP 知识讲解素材"
+    risk: 低
+    criterion_ref: "—"
+  - task_id: T10
+    desc: "命令对照表两份：cmd_ref/ovs-netns对照.md、cisco-h3c对照.md（VLAN/路由/ACL/DHCP，页首标「对照用，非真机」）"
+    risk: 低
+    criterion_ref: "—"
+  - task_id: T11
+    desc: "host1/host2 主机容器：Dockerfile.host + docker-compose.yml（2221/2222）+ sshd_config（key-only）+ _keys 密钥（600，不入库）"
+    risk: 关键
+    criterion_ref: C03
+  - task_id: T12
+    desc: "第 3 台 Linux 主机（WSL sshd 或 wsl -e id -u 降级）+ check_hosts.py 3 路探测 → m2_ssh_wsl.txt（3/3）"
+    risk: 中
+    criterion_ref: C03
+  - task_id: T13
+    desc: "Windows 侧：win_audit_readonly.ps1 只读核查 → m2_win_readonly_audit.txt（5A）；windows-server-2019.md 文档稿（5B）"
+    risk: 中
+    criterion_ref: C03
+  - task_id: T14
+    desc: "cloud_host.py（apply/create/resize/status/release 容器模拟云主机，非真实云账号）+ m2_cloud_lifecycle.txt"
+    risk: 中
+    criterion_ref: "—"
+  - task_id: T15
+    desc: "硬件拆装/上架/标签规范文档 hardware-disassembly.md（标「文档化，真机留第 9 步人工」）"
+    risk: 低
+    criterion_ref: "—"
+  - task_id: T16
+    desc: "close_services.sh 关闭 ≥8 项非必要服务（幂等）+ 前后 nmap 对比 m2_services_before/after.txt、m2_nmap_before/after.xml"
+    risk: 高
+    criterion_ref: C03
+  - task_id: T17
+    desc: "Nmap 全端口+版本：run_nmap.sh（D:\\Nmap\\nmap.exe 优先）+ parse_nmap.py → l3_nmap_hosts.xml + 摘要表"
+    risk: 高
+    criterion_ref: C04
+  - task_id: T18
+    desc: "OpenVAS 实测（docker 9392）→ 失败降级 cve_fallback.py + data/cve_table.json → l3_openvas_report.* 或 l3_cve_fallback.json（不伪称 OpenVAS）"
+    risk: 高
+    criterion_ref: C04
+  - task_id: T19
+    desc: "lynis + OpenSCAP（CIS L1）→ parse/merge → evidence/l3_lynis.data、l3_oscap.html、data/baseline_checks.csv（fail ≥10）"
+    risk: 高
+    criterion_ref: C05
+  - task_id: T20
+    desc: "build_risk_list.py → data/risk_items.xlsx/.md（8 字段，≥12 条，高/中/低各 ≥1）"
+    risk: 高
+    criterion_ref: C04,C11
+  - task_id: T21
+    desc: "apply_fixes.sh 5 条 P0 整改（幂等+回滚）+ recheck.py 重扫 → data/rectification.xlsx + recheck_result=pass 5/5 + l3_recheck_before_after.md"
+    risk: 高
+    criterion_ref: C05,C11
+  - task_id: T22
+    desc: "log_timeline.py 日志采集与时间线切片 → evidence/l3_log_slices/<case>.md"
+    risk: 中
+    criterion_ref: "—"
+  - task_id: T23
+    desc: "等保 5 份材料 + build_gap_analysis.py + build_rectification.py + check_materials.py → gap_analysis.xlsx、rectification.xlsx、l4_materials_check.json（0 缺项）"
+    risk: 高
+    criterion_ref: C06,C11
+  - task_id: T24
+    desc: "四本手册 + 8 篇排障 + 4 篇演练记录 + style-guide/glossary/information-architecture/tcpip-basics/changelog（docs-site/docs/**）"
+    risk: 低
+    criterion_ref: C07
+  - task_id: T25
+    desc: "MkDocs 站（mkdocs.yml：三层导航 + language zh + search + strict；mkdocs-material 装不上降级自写静态站 + search_index.json）"
+    risk: 中
+    criterion_ref: C07
+  - task_id: T26
+    desc: "check_site.py 检索 10/10 关键词断言 → evidence/l5_search_hit.json（RESULT: PASS site_search=10/10）"
+    risk: 中
+    criterion_ref: C07
+  - task_id: T27
+    desc: "fault_inject.sh 4 类故障（vlan-mismatch/route-loop/disk-full/acl-block，inject/--fix，秒级计时）+ data/fault_drills.json（mttr_min，均值 ≤15）"
+    risk: 高
+    criterion_ref: C08
+  - task_id: T28
+    desc: "运维台账 data/change_log.csv（≥6 列 ≥8 行）+ 与 docs-site/docs/changelog.md 版本号对齐"
+    risk: 低
+    criterion_ref: "—"
+  - task_id: T29
+    desc: "health_check.py 8 项（netns 4 / ovs / dnsmasq×3 / sshd 2221 / sshd 2222 / 文档站 8123 / nmap / docker）→ evidence/health.json"
+    risk: 中
+    criterion_ref: C10
+  - task_id: T30
+    desc: "pytest 6 个测试模块 ≥22 条（net_isolation 6 / net_math 3 参数化 / materials ≥5 / site ≥5 / hosts ≥3 / docs_cmds ≥3）"
+    risk: 高
+    criterion_ref: C09
+  - task_id: T31
+    desc: "collect_evidence.py 证据归档 → evidence/index.md（按 C01–C11 分组索引）"
+    risk: 中
+    criterion_ref: "—"
+  - task_id: T32
+    desc: "05_代码/README.md（架构图/目录/一键命令两套/端口表/诚实边界/降级说明）"
+    risk: 低
+    criterion_ref: "—"
+review_absorbed:
+  P1-01: "T01+T32+D-43：make.py 为首要入口、Makefile 薄封装；5A 第一步 where make 实测写 evidence/make_up.txt"
+  P1-02: "T18：先实测 OpenVAS，失败降级 cve_fallback 并如实标注，不得出现「OpenVAS 结果」字样；降级则触发回流改 C04"
+  P1-03: "T13+T15+T24：win_audit_readonly.ps1 只读核查证据 + 拆装文档 + 第 9 步人工清单条目；不伪称 Windows 实机/真机拆装"
+  P1-04: "T25：mkdocs-material 安装实测两段式，装不上降级自写静态站 + 自建 search_index.json；T26 判据不变"
+  P2-01: "T05+T07：ACL 正/返向 DROP + iptables -C 幂等 + 6 条用例（ping/TCP/HTTP）逐条记录"
+  P2-02: "T06：dnsmasq --pid-file 后台起停，不依赖 systemd"
+  P2-03: "T18+T32：9392 OpenVAS 标「可选，未启用则降级」"
+  P2-04: "_设计实施映射表.md 48 行逐行挂 C 编号（C01–C11 全覆盖无悬空）"
+scope:
+  files_in_scope:
+    - "05_代码/**"
+    - "data/**"
+    - "evidence/**"
+    - "_设计实施映射表.md"
+  out_of_scope:
+    - "02_架构设计/**"
+    - "03_评审报告/**"
+    - "01_项目基线说明书.md"
+    - "00_原始项目描述.md"
+    - "00_JD对账表.md"
+    - "prompts/**"
+    - "scripts/**"
+    - "WORKFLOW_*.md"
+    - "06_冒烟/**"
+    - "06.5_契约/**"
+    - "07_联调/**"
+    - "08_测试/**"
+    - "08.5_安全扫描/**"
+    - "09_验收/**"
+    - "10_交付/**"
+    - "_项目状态.md"
+limits:
+  max_files: 170
+  max_attempts: 3
+  timeout_min: 600
+scope_split:
+  "5A":
+    files_in_scope:
+      - "05_代码/netlab/**"
+      - "05_代码/hosts/**"
+      - "05_代码/scans/**"
+      - "05_代码/captures/**"
+      - "05_代码/scripts/**"
+      - "05_代码/tests/**"
+      - "05_代码/_keys/**"
+      - "05_代码/Makefile"
+      - "05_代码/make.py"
+      - "05_代码/README.md"
+      - "data/**"
+      - "evidence/**"
+      - "_设计实施映射表.md"
+    limits: {max_files: 110, max_attempts: 3, timeout_min: 600}
+  "5B":
+    files_in_scope:
+      - "05_代码/docs-site/**"
+      - "05_代码/scripts/check_site.py"
+      - "evidence/l5_*"
+      - "_设计实施映射表.md"
+    limits: {max_files: 60, max_attempts: 3, timeout_min: 420}
+ports:
+  docs: 8123
+  ssh_host1: 2221
+  ssh_host2: 2222
+  openvas: 9392
+note: "接口形态=非HTTP（脚本命令契约 + MkDocs 静态站）→ 6.5 OpenAPI 自动跳过；无 Web 登录鉴权（站点仅 127.0.0.1:8123）。5A=运行时代码（L1–L4、L6 注入脚本、公共），5B=资料站（L5 四本手册+MkDocs+检索；L6 演练记录页）；5B 可在 5A 出证据后开工。关键项：T01/T02（部署启动脚本 make.py/Makefile/install_deps）、T11（部署脚本+_keys 密钥）。P1/P2 已吸收（见 review_absorbed）。"

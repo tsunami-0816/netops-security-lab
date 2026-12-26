@@ -1,0 +1,13 @@
+# lynis 基线核查（mode=real，2026-12-26 02:27:53）
+# degraded 说明：WSL 内无 lynis（离线装不了）→ 本地只读探针按 lynis 口径检查 10 项
+
+[FAIL] L-01 SSH 服务版本 ≥ 9.0 | 实际=OpenSSH_8.9p1 Ubuntu-3ubuntu0.10 | 期望=≥ 9.0 | 整改项=F-01
+[FAIL] L-02 禁止 root 直接登录 | 实际=yes | 期望=no | 整改项=F-02
+[FAIL] L-03 禁止空口令登录 | 实际=yes | 期望=no | 整改项=F-02
+[FAIL] L-04 最大认证尝试 ≤ 4 | 实际=6 | 期望=≤ 4 | 整改项=F-02
+[FAIL] L-05 关闭口令认证（key-only） | 实际=yes | 期望=no | 整改项=F-02
+[PASS] L-06 关闭 ≥8 项非必要服务 | 实际=10 | 期望=≥ 8 | 整改项=F-03
+[FAIL] L-07 开启审计策略 | 实际=缺失 | 期望=enabled=true | 整改项=F-04
+[FAIL] L-08 口令复杂度 minlen ≥ 12 | 实际=缺失 | 期望=minlen=12 | 整改项=F-04
+[FAIL] L-09 INPUT 默认策略 DROP | 实际=-P INPUT ACCEPT | 期望=-P INPUT DROP | 整改项=F-05
+[FAIL] L-10 全盘加密（LUKS） | 实际=未启用 LUKS | 期望=已启用 | 整改项=

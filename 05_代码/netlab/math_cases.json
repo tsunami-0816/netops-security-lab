@@ -1,0 +1,23 @@
+{
+  "subnet": [
+    {"id": "S1", "ip": "192.168.10.77", "prefix": 26, "network": "192.168.10.64", "broadcast": "192.168.10.127", "hosts": 62},
+    {"id": "S2", "ip": "10.10.30.205", "prefix": 28, "network": "10.10.30.192", "broadcast": "10.10.30.207", "hosts": 14},
+    {"id": "S3", "ip": "172.16.5.130", "prefix": 25, "network": "172.16.5.128", "broadcast": "172.16.5.255", "hosts": 126},
+    {"id": "S4", "ip": "10.10.20.10", "prefix": 24, "network": "10.10.20.0", "broadcast": "10.10.20.255", "hosts": 254},
+    {"id": "S5", "ip": "10.10.10.200", "prefix": 30, "network": "10.10.10.200", "broadcast": "10.10.10.203", "hosts": 2}
+  ],
+  "route": [
+    {"id": "R1", "dest": "10.10.20.66", "routes": [["10.10.0.0/16", "eth0"], ["10.10.20.0/24", "eth1"], ["0.0.0.0/0", "eth2"]], "expect_iface": "eth1", "expect_prefix": 24},
+    {"id": "R2", "dest": "10.10.30.10", "routes": [["10.10.0.0/16", "eth0"], ["10.10.20.0/24", "eth1"], ["0.0.0.0/0", "eth2"]], "expect_iface": "eth0", "expect_prefix": 16},
+    {"id": "R3", "dest": "8.8.8.8", "routes": [["10.10.0.0/16", "eth0"], ["10.10.20.0/24", "eth1"], ["0.0.0.0/0", "eth2"]], "expect_iface": "eth2", "expect_prefix": 0},
+    {"id": "R4", "dest": "10.10.10.40", "routes": [["10.10.0.0/16", "eth0"], ["10.10.10.0/26", "eth1"], ["10.10.10.0/24", "eth3"]], "expect_iface": "eth1", "expect_prefix": 26},
+    {"id": "R5", "dest": "192.168.1.9", "routes": [["192.168.1.0/28", "eth0"], ["192.168.1.0/24", "eth1"], ["192.168.0.0/16", "eth2"]], "expect_iface": "eth0", "expect_prefix": 28}
+  ],
+  "nat": [
+    {"id": "N1", "proto": "tcp", "inside_ip": "10.10.10.10", "inside_port": 54321, "public_ip": "203.0.113.5", "public_port": 40001},
+    {"id": "N2", "proto": "tcp", "inside_ip": "10.10.20.10", "inside_port": 80, "public_ip": "203.0.113.5", "public_port": 40002},
+    {"id": "N3", "proto": "tcp", "inside_ip": "10.10.30.10", "inside_port": 443, "public_ip": "203.0.113.5", "public_port": 40003},
+    {"id": "N4", "proto": "udp", "inside_ip": "10.10.20.10", "inside_port": 53, "public_ip": "203.0.113.5", "public_port": 40004},
+    {"id": "N5", "proto": "tcp", "inside_ip": "10.10.10.10", "inside_port": 22, "public_ip": "203.0.113.5", "public_port": 2221}
+  ]
+}

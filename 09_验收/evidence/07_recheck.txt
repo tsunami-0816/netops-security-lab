@@ -1,0 +1,4 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\recheck.py
+[recheck] applied=['F-01', 'F-02', 'F-03', 'F-04', 'F-05'] fixed_pass=14 accepted=3 failed=[]
+RESULT: PASS recheck=pass p0=5/5 fixed=14 accepted=3 failed=0
+[make] target=recheck exit=0

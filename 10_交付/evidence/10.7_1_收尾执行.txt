@@ -1,0 +1,11 @@
+﻿===== 10.7 环境收尾 原始输出 2026-12-26 03:55:15 =====
+
+[1] 收尾前端口占用检查（本项目端口 8123/2221/2222/8081/3317）
+无监听（8123/2221/2222/8081/3317 全部空闲）
+
+[2] make.py net-down（WSL netns+OVS 拆除）
+[make] $ wsl -d Ubuntu-22.04 -u root -- bash -lc cd '/mnt/d/lg/project/工作流测试/projects/netops-security-lab/05_代码' && bash netlab/netlab.sh down
+[netlab] down 完成
+RESULT: PASS netlab_down
+[make] target=net-down exit=0
+rc=0

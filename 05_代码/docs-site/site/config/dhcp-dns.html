@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>DHCP 与 DNS · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html" class="on">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>场景 · DHCP 与 DNS</h1>
+<h2>场景说明</h2>
+<p>每个 VLAN 一个地址池 + 一个本地 DNS 转发；配置文件已落盘 <code>05_代码/netlab/dnsmasq/vlan10.conf | vlan20.conf | vlan30.conf</code>。<b>dnsmasq 未安装</b>（降级）：本页配置为就绪态，验证走配置文件语法检查 + <code>net_math_check.py</code> 的网段计算，health 显示 <code>degraded=1</code>。</p>
+<h2>配置命令</h2>
+<pre><code># netlab/dnsmasq/vlan10.conf（其余两个同构，网段分别为 10.10.20.0/24、10.10.30.0/24）
+interface=vlan10
+dhcp-range=10.10.10.100,10.10.10.200,255.255.255.0,12h
+dhcp-option=option:router,10.10.10.1
+dhcp-option=option:dns-server,10.10.10.1
+address=/lab.internal/10.10.10.1</code></pre>
+<pre><code># 已装 dnsmasq 的机器上这样起（本机未装，供真机复跑）
+dnsmasq --test -C 05_代码/netlab/dnsmasq/vlan10.conf
+dnsmasq -C 05_代码/netlab/dnsmasq/vlan10.conf --pid-file=/tmp/dnsmasq-vlan10.pid</code></pre>
+<h2>验证</h2>
+<pre><code>py -3.11 05_代码/netlab/net_math_check.py   # 15/15（含 broadcast / hosts / expect_iface）
+py -3.11 05_代码/scripts/health_check.py    # up=6/8 degraded=1 down=1 core_ok=True</code></pre>
+<h2>常见错误</h2>
+<ul><li>地址池与网关同段但掩码写错 → <code>net_math_check.py</code> 报 broadcast 不一致。</li><li>DNS 解析失败：见 <code>troubleshoot/03-dns-failure.md</code>。</li></ul>
+<h2>回滚</h2>
+<pre><code>kill $(cat /tmp/dnsmasq-vlan10.pid) 2&gt;/dev/null</code></pre>
+<p>配置文件只读，不改系统状态，无其他回滚动作。</p><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

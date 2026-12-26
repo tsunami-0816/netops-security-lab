@@ -1,0 +1,5 @@
+[fix] 删除 ns-edge / ns-dev 的 10.10.99.0/24 环路路由，并恢复 ns-dev ip_forward=0
+[verify] ns-office ping 10.10.10.1 → rc=0（预期通）
+[verify] ns-dev ip_forward=0（预期 0）
+[time] mode=fix case=route-loop seconds=0
+RESULT: PASS case=route-loop mode=fix

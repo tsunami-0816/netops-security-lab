@@ -1,0 +1,29 @@
+name: test
+
+# 第 8 步 CI（step8 只要求本地 `pytest --collect-only` 绿；远程 Actions 跑通与 README badge 归 step10.5 建仓后回填）。
+# 本项目非 HTTP（WSL netns/OVS 脚本 + Docker 主机容器 + 只读静态资料站），CI 的 ubuntu-latest 没有 WSL/Docker 主机容器/资料站，
+# 故 CI 只跑：collect-only（语法 + 用例收集）+ `-m "not integration"`（不依赖 WSL/Docker 的资料站构建与 CLI 契约用例）。
+# 依赖真实环境的 L2(integration)/L3/L4 用例在 conftest 里按 env_state 自动 skip，本机实跑见 08_测试/qa-automation/reports/pytest_full.log。
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08_测试/qa-automation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect-only（语法 + 用例收集校验，无需 WSL/Docker）
+        run: pytest --collect-only -q
+      - name: Run non-integration tests（不依赖 WSL/Docker 的用例）
+        run: pytest -m "not integration" -q

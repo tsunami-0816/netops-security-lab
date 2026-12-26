@@ -1,0 +1,21 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scans\parse_nmap.py --scan
+[parse_nmap] 执行扫描：D:\Nmap\nmap.exe -Pn -n -sV --version-light --host-timeout 150s -p 2221,2222,8081,3317 -oX D:\lg\project\工作流测试\projects\netops-security-lab\evidence\l3_nmap_hosts.xml -oN D:\lg\project\工作流测试\projects\netops-security-lab\evidence\l3_nmap_hosts.txt 127.0.0.1
+[parse_nmap] nmap rc=0
+[parse_nmap] 4 ports parsed, open=4
+  2221 /tcp  open    ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 Ubuntu Linux; protocol 2.0
+  2222 /tcp  open    ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 Ubuntu Linux; protocol 2.0
+  3317 /tcp  open    mysql    MySQL 8.0.41 None
+  8081 /tcp  open    tcpwrapped None None None
+RESULT: PASS nmap_open=4 ports=[2221, 2222, 3317, 8081]
+[make] $ wsl -d Ubuntu-22.04 -u root -- bash -lc cd '/mnt/d/lg/project/工作流测试/projects/netops-security-lab/05_代码' && bash scans/run_openvas.sh
+# OpenVAS 跳过记录（2026-12-26 03:29:21）
+结果：未执行 OpenVAS 扫描（mode=skipped）
+原因：本地 docker 无 greenbone/openvas 镜像，离线环境无法从外网拉取（E-09 级）
+处置：按评审 P1-02 降级 → 执行 scripts/cve_fallback.py（本地 CVE 对照表），
+      产物 evidence/l3_cve_fallback.json，mode=local_cve_fallback，不得称作 OpenVAS 结果。
+RESULT: PASS openvas=skipped mode=degraded→cve_fallback
+[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\cve_fallback.py
+[cve_fallback] mode=local_cve_fallback versions={'openssh': 'OpenSSH_9.6p1 Ubuntu-3ubuntu13.5', 'mysql': '8.0.41'}
+RESULT: PASS cve_total=0 high=0 medium=0
+[make] RESULT: PASS scan
+[make] target=scan exit=0

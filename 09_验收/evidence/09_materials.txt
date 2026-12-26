@@ -1,0 +1,11 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\check_materials.py
+[check_materials] present=5/5 missing=0
+RESULT: PASS materials=5/5 missing=0
+[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\build_gap_analysis.py
+[build_gap_analysis] gaps=12 高=1 → data/gap_analysis.xlsx / .md
+RESULT: PASS gap_items=12 high=1
+[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\build_rectification.py
+[build_rectification] sheets=['整改复核', '整改建议'] advice_rows=12 → data/rectification.xlsx
+RESULT: PASS rectification_sheets=2 advice_rows=12
+[make] RESULT: PASS materials
+[make] target=materials exit=0

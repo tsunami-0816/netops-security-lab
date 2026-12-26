@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>VLAN 与 Trunk · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html" class="on">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>场景 · VLAN 与 Trunk</h1>
+<h2>场景说明</h2>
+<p>网桥 <code>br-core</code> 与 <code>ns-edge</code> 之间有 1 条 trunk（<code>veth-trunk</code> ↔ <code>eth-trunk</code>），承载 VLAN 10/20/30；三个 access 网段各自 PVID 打标。要求：同 VLAN 二层互通、跨 VLAN 经 <code>ns-edge</code> 三层转发并由 ACL 控制（VLAN 间默认放行，ACL 只 DROP 访客→研发）、trunk 上带 tag。</p>
+<h2>配置命令（以 <code>netlab/netlab.sh</code> 的 <code>bridge_up</code> 为准）</h2>
+<pre><code># ① 建桥（必须开 vlan_filtering，且默认 PVID 0，避免把未打标帧放进 VLAN 1）
+ip link add br-core type bridge vlan_filtering 1 vlan_default_pvid 0
+ip link set br-core up
+
+# ② access 口：先 up，再删默认 vid 1，再加 PVID untagged
+# （坑：端口 DOWN 时 bridge vlan add 不生效）
+for dev in veth-office veth-dev veth-guest; do ip link set $dev up; bridge vlan del dev $dev vid 1; done
+bridge vlan add dev veth-office vid 10 pvid untagged
+bridge vlan add dev veth-dev    vid 20 pvid untagged
+bridge vlan add dev veth-guest  vid 30 pvid untagged
+
+# ③ trunk 口：逐条加（别用逗号列表！iproute2 5.15 只认第一个 vid）
+ip link set veth-trunk up
+bridge vlan del dev veth-trunk vid 1
+for vid in 10 20 30; do bridge vlan add dev veth-trunk vid $vid; done</code></pre>
+<blockquote>降级说明：<code>ovs-vsctl</code> 不可用 → Linux bridge 降级；OVS 等价命令见 <code>netlab/cmd_ref/ovs-netns对照.md</code>，Cisco/H3C 对照见 <code>netlab/cmd_ref/cisco-h3c对照.md</code>。</blockquote>
+<h2>验证</h2>
+<pre><code>bridge vlan show           # 期望：veth-office 10 PVID；veth-dev 20 PVID；veth-guest 30 PVID；veth-trunk 10/20/30
+py -3.11 05_代码/netlab/net_check.py     # RESULT: PASS connectivity=6/6 acl_drop_pkts=N（N≥1）
+py -3.11 05_代码/netlab/net_math_check.py # 15/15</code></pre>
+<p>抓包验证：<code>captures/s3_trunk_tag.pcap</code>（trunk 上帧带 802.1Q tag，见 <code>captures/SUMMARY.md</code>）。</p>
+<h2>回滚</h2>
+<pre><code>ip link set veth-office up; bridge vlan del dev veth-office vid 10 pvid untagged
+# 或整网重置：
+NETLAB_DP=bridge bash 05_代码/netlab/netlab.sh reset</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

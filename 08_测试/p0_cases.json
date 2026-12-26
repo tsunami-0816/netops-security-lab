@@ -1,0 +1,47 @@
+{
+  "_comment": "本项目为非 HTTP 的基础设施运维实验室（WSL2 netns/OVS 脚本 + Docker 主机容器 + 只读静态资料站），无 HTTP 业务接口/登录/多租户。scripts/p0_regression_test.py 的 HTTP 格式不适用；P0 回归统一通过 `cd 08_测试/qa-automation && py -3.11 -m pytest -m p0 -q` 执行（实测 5 passed，其余全部 deselected）。用例全部为现测（真跑 make.py / scripts，断言 RESULT 契约字段 + 本次写出的 evidence），环境未就绪自动 skip。",
+  "runner": "pytest -m p0",
+  "baseline_date": "2026-12-26",
+  "cases": [
+    {
+      "id": "P0-001",
+      "name": "L1 端到端：make.py check → RESULT PASS connectivity=6/6、acl_drop_pkts>=7；现测 JSON A1–A3 reachable、A4–A6 blocked(timeout/DROP)",
+      "layer": "L4",
+      "node_id": "testcases/l4_e2e/test_full_chain_e2e.py::test_e2e_l1_connectivity_and_acl_isolation",
+      "verify": "pytest -m p0",
+      "status": "passed"
+    },
+    {
+      "id": "P0-002",
+      "name": "健康总闸：make.py health → RESULT PASS health up=8/8 degraded=0 down=0 core_ok=True",
+      "layer": "L4",
+      "node_id": "testcases/l4_e2e/test_full_chain_e2e.py::test_e2e_health_gate_all_up",
+      "verify": "pytest -m p0",
+      "status": "passed"
+    },
+    {
+      "id": "P0-003",
+      "name": "L5 资料站一致性：make.py site-check → RESULT PASS site_search=10/10 version_aligned=True",
+      "layer": "L4",
+      "node_id": "testcases/l4_e2e/test_full_chain_e2e.py::test_e2e_site_search_and_version_consistency",
+      "verify": "pytest -m p0",
+      "status": "passed"
+    },
+    {
+      "id": "P0-004",
+      "name": "L3 整改闭环：make.py recheck → RESULT PASS recheck=pass p0=5/5 fixed>=14 failed=0",
+      "layer": "L4",
+      "node_id": "testcases/l4_e2e/test_full_chain_e2e.py::test_e2e_remediation_recheck_pass",
+      "verify": "pytest -m p0",
+      "status": "passed"
+    },
+    {
+      "id": "P0-005",
+      "name": "L2 主机整改生效：check_hosts.py → RESULT PASS hosts=3/3（sshd 9.6p1 ×2 + MySQL 8.0.41）",
+      "layer": "L4",
+      "node_id": "testcases/l4_e2e/test_full_chain_e2e.py::test_e2e_hosts_are_hardened_after_remediation",
+      "verify": "pytest -m p0",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿编号,suite,类别,检查项,方法,实际值,期望,结果,级别,整改项,整改建议
+L-01,lynis,SSH,SSH 服务版本 ≥ 9.0,degraded:读 sshd_config # SSHD_VERSION,OpenSSH_8.9p1 Ubuntu-3ubuntu0.10,≥ 9.0,fail,高,F-01,升级 OpenSSH 到 9.6p1（离线：替换版本基线并重启服务）
+L-02,lynis,SSH,禁止 root 直接登录,degraded:读 sshd_config,yes,no,fail,高,F-02,PermitRootLogin no
+L-03,lynis,SSH,禁止空口令登录,degraded:读 sshd_config,yes,no,fail,高,F-02,PermitEmptyPasswords no
+L-04,lynis,SSH,最大认证尝试 ≤ 4,degraded:读 sshd_config,6,≤ 4,fail,中,F-02,MaxAuthTries 3
+L-05,lynis,SSH,关闭口令认证（key-only）,degraded:读 sshd_config,yes,no,fail,中,F-02,PasswordAuthentication no
+L-06,lynis,服务最小化,关闭 ≥8 项非必要服务,读 evidence/l2_closed_services.json,10,≥ 8,pass,中,F-03,scans/close_services.sh
+L-07,lynis,审计,开启审计策略,读 data/audit_policy.conf,缺失,enabled=true,fail,高,F-04,落审计策略：日志源/留存 180 天/只追加
+L-08,lynis,口令,口令复杂度 minlen ≥ 12,读 data/security_policy.conf,缺失,minlen=12,fail,中,F-04,落口令策略：长度 12/复杂度/90 天过期
+L-09,lynis,防火墙,INPUT 默认策略 DROP,WSL: iptables -S INPUT | head -1,-P INPUT ACCEPT,-P INPUT DROP,fail,高,F-05,iptables -P INPUT DROP + 放行 lo/ESTABLISHED
+L-10,lynis,数据,全盘加密（LUKS）,degraded:检查 WSL 根分区,未启用 LUKS,已启用,fail,中,,接受风险：实验机无敏感数据；生产环境启用 LUKS/云盘加密

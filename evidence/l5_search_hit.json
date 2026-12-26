@@ -1,0 +1,231 @@
+{
+  "checked_at": "2026-12-26 03:31:29",
+  "index": "05_代码/docs-site/site/search_index.json",
+  "docs": 31,
+  "keywords_total": 10,
+  "hit": 10,
+  "missed": [],
+  "version": "v1.0.0",
+  "changelog_rows": 8,
+  "version_aligned": true,
+  "version_detail": {
+    "csv_rows": 8,
+    "changelog_version": "v1.0.0",
+    "changelog_chg_mentions": 12,
+    "missing_in_changelog": [],
+    "changelog_entry_rows": 8,
+    "ok": true
+  },
+  "results": [
+    {
+      "keyword": "PVID 30",
+      "hits": 2,
+      "hit": true,
+      "top": [
+        {
+          "location": "ops/drill/vlan-mismatch.html",
+          "title": "演练 · VLAN 不匹配",
+          "snippet": "est 的 PVID 30 被改为 20） 现象 guest 无法 ping 通网关 10.10.30.1 根因 veth-guest pvid 30 → 20"
+        },
+        {
+          "location": "reference/information-architecture.html",
+          "title": "信息架构与扩展方案",
+          "snippet": " 。 - 关键词： PVID 30 / vlan_filtering / MASQUERADE / conntrack / tmpfs / OpenSSH 9."
+        }
+      ]
+    },
+    {
+      "keyword": "vlan_filtering",
+      "hits": 3,
+      "hit": true,
+      "top": [
+        {
+          "location": "troubleshoot/01-vlan-not-connected.html",
+          "title": "01 VLAN 不通",
+          "snippet": "N 1 → 必须 vlan_filtering 1 vlan_default_pvid 0 并 bridge vlan del dev <port vid 1 "
+        },
+        {
+          "location": "reference/information-architecture.html",
+          "title": "信息架构与扩展方案",
+          "snippet": "PVID 30 / vlan_filtering / MASQUERADE / conntrack / tmpfs / OpenSSH 9.6p1 / mttr"
+        },
+        {
+          "location": "reference/tcpip-basics.html",
+          "title": "TCP/IP 基础速查",
+          "snippet": "-core ： vlan_filtering 1 vlan_default_pvid 0 ；access 口 PVID 10/20/30 为 untagged；"
+        }
+      ]
+    },
+    {
+      "keyword": "MASQUERADE",
+      "hits": 5,
+      "hit": true,
+      "top": [
+        {
+          "location": "config/index.html",
+          "title": "配置总览",
+          "snippet": "ns-edge 无对外出口口，MASQUERADE 未生效） ACL 访问控制 [acl.md](acl.md) ns-edge FORWARD 链 6 条显式"
+        },
+        {
+          "location": "config/routing.html",
+          "title": "路由与 NAT",
+          "snippet": "出口口 / 默认路由， MASQUERADE 做不了， netlab.sh 不写无效规则并打 NAT: DEGRADED （不阻断 L1，见 README §5"
+        },
+        {
+          "location": "reference/style-guide.html",
+          "title": "写作规范",
+          "snippet": "ridge）」「网络地址转换（MASQUERADE）」「平均恢复时间（MTTR，单位分钟，字段 mttr_min ）」。 - 英文缩写首次出现给中文 + 英文，"
+        }
+      ]
+    },
+    {
+      "keyword": "conntrack",
+      "hits": 3,
+      "hit": true,
+      "top": [
+        {
+          "location": "troubleshoot/08-conn-exhausted.html",
+          "title": "08 连接数打满",
+          "snippet": "dmesg 有 nf_conntrack: table full 。 定位命令 根因 - 大量短连接不 keep-alive → TIME-WAIT 堆积； -"
+        },
+        {
+          "location": "reference/glossary.html",
+          "title": "术语表与缩略语",
+          "snippet": "-block 连接跟踪 conntrack 内核记录连接状态，容量 nf_conntrack_max troubleshoot/08-conn-exhauste"
+        },
+        {
+          "location": "reference/information-architecture.html",
+          "title": "信息架构与扩展方案",
+          "snippet": "QUERADE / conntrack / tmpfs / OpenSSH 9.6p1 / mttr_min / 巡检清单 / fault_inject.sh "
+        }
+      ]
+    },
+    {
+      "keyword": "tmpfs",
+      "hits": 4,
+      "hit": true,
+      "top": [
+        {
+          "location": "install/env-prep.html",
+          "title": "环境准备",
+          "snippet": "演练 disk-full 用 tmpfs 512k，不占真实盘）。 2. 步骤 ovs_detect.sh 输出 DATA_PATH=bridge （无 ovs"
+        },
+        {
+          "location": "troubleshoot/04-disk-full.html",
+          "title": "04 磁盘满",
+          "snippet": "注入： mount -t tmpfs -o size=512k tmpfs /mnt/lab_small 人为造小盘（ fault_inject.sh disk"
+        },
+        {
+          "location": "ops/drill/disk-full.html",
+          "title": "演练 · 磁盘满",
+          "snippet": "lab_disk 挂 tmpfs（size=512k）被 dd 写满 现象 写文件报 No space left on device 根因 tmpfs 容量 5"
+        }
+      ]
+    },
+    {
+      "keyword": "OpenSSH 9.6p1",
+      "hits": 2,
+      "hit": true,
+      "top": [
+        {
+          "location": "reference/information-architecture.html",
+          "title": "信息架构与扩展方案",
+          "snippet": "/ tmpfs / OpenSSH 9.6p1 / mttr_min / 巡检清单 / fault_inject.sh / br-core 。 4. 版本与变更"
+        },
+        {
+          "location": "changelog.html",
+          "title": "变更记录",
+          "snippet": "0 整改 F-01~F-05：OpenSSH 9.6p1、sshd 加固、关服务 10/10、策略文件/端口回环、INPUT DROP 运维组 T21 / D-"
+        }
+      ]
+    },
+    {
+      "keyword": "mttr_min",
+      "hits": 8,
+      "hit": true,
+      "top": [
+        {
+          "location": "ops/inspection-checklist.html",
+          "title": "巡检清单（日/周/月）",
+          "snippet": "SS， avg_mttr_min ≤ 15 M4 材料版本核对 py -3.11 05_代码/scripts/check_materials.py materi"
+        },
+        {
+          "location": "ops/drill/vlan-mismatch.html",
+          "title": "演练 · VLAN 不匹配",
+          "snippet": " ） 耗时（mttr_min） 0.0（fix_seconds=0；口径 = fix 命令耗时） 结果 PASS 排查路径 1. net_check.py → "
+        },
+        {
+          "location": "ops/drill/route-loop.html",
+          "title": "演练 · 路由环路",
+          "snippet": "ward=0 耗时（mttr_min） 0.0（fix_seconds=0；口径 = --fix 命令耗时，不是真实人工排障 MTTR） 结果 PASS 排查路"
+        }
+      ]
+    },
+    {
+      "keyword": "巡检清单",
+      "hits": 3,
+      "hit": true,
+      "top": [
+        {
+          "location": "index.html",
+          "title": "首页",
+          "snippet": " troubleshoot/ - 巡检清单： ops/inspection-checklist.md ；演练记录 4 篇： ops/drill/ - 参考：写作"
+        },
+        {
+          "location": "ops/inspection-checklist.html",
+          "title": "巡检清单（日/周/月）",
+          "snippet": "巡检清单（日 / 周 / 月） 每项都给出 可直接复制的命令 与 判定阈值 ；结论记入 data/change_log."
+        },
+        {
+          "location": "reference/information-architecture.html",
+          "title": "信息架构与扩展方案",
+          "snippet": "ttr_min / 巡检清单 / fault_inject.sh / br-core 。 4. 版本与变更对齐 - 当前版本 v1.0.0 ：对应 data/c"
+        }
+      ]
+    },
+    {
+      "keyword": "fault_inject.sh",
+      "hits": 8,
+      "hit": true,
+      "top": [
+        {
+          "location": "troubleshoot/02-route-loop.html",
+          "title": "02 路由环路",
+          "snippet": "演练脚本 netlab/fault_inject.sh route-loop 注入的正是这两条路由 + ns-dev ip_forward=1 。 只写互指路由"
+        },
+        {
+          "location": "troubleshoot/04-disk-full.html",
+          "title": "04 磁盘满",
+          "snippet": "small 人为造小盘（ fault_inject.sh disk-full ），往 /mnt/lab_small 写 1 MB 立即报满。 - 真实环境：日志"
+        },
+        {
+          "location": "ops/drill/vlan-mismatch.html",
+          "title": "演练 · VLAN 不匹配",
+          "snippet": "删 20（ fault_inject.sh --fix vlan-mismatch ） 耗时（mttr_min） 0.0（fix_seconds=0；口径 = "
+        }
+      ]
+    },
+    {
+      "keyword": "br-core",
+      "hits": 8,
+      "hit": true,
+      "top": [
+        {
+          "location": "install/index.html",
+          "title": "安装总览",
+          "snippet": "：netlab（bridge br-core + 4 个 netns：ns-office / ns-dev / ns-guest / ns-edge）、host"
+        },
+        {
+          "location": "config/index.html",
+          "title": "配置总览",
+          "snippet": "k（10,20,30），网桥 br-core 路由与 NAT [routing.md](routing.md) ns-edge 的 ip_forward + 3"
+        },
+        {
+          "location": "config/vlan.html",
+          "title": "VLAN 与 Trunk",
+          "snippet": "景说明 网桥 br-core 与 ns-edge 之间有 1 条 trunk（ veth-trunk ↔ eth-trunk ），承载 VLAN 10/20/3"
+        }
+      ]
+    }
+  ]
+}

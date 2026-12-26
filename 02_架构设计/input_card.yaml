@@ -1,0 +1,15 @@
+# step2 技术架构设计输入卡（step2 开工前校验；basline 来自 step1）
+step: "2"
+project: netops-security-lab
+updated_at: "2026-12-25"
+sources:
+  - 01_项目基线说明书.md
+  - 00_原始项目描述.md
+baseline_ref: 01_项目基线说明书.md
+hardware_limit: 本机单机（RTX 2050 4GB / 16GB 内存，当前可用约 4.1GB）；无 VirtualBox/VMware/Hyper-V；M1 网络实验跑 WSL2 Ubuntu-22.04（netns + OVS + dnsmasq + iptables）；M2 Linux 主机用 Docker 容器 ×2（ubuntu:22.04，mem_limit 256m）+ WSL 实例 1 台补齐 3 台口径，Windows Server 2019 走文档稿 + 只读核查；OpenVAS 可选（拉取失败走 Nmap + 手工 CVE 降级）；不接真实云账号；单机不拆微服务、不上 K8s；端口避开并行项目占用的 6379/9000/9001
+ports:
+  docs: 8123
+  ssh_host1: 2221
+  ssh_host2: 2222
+  openvas: 9392
+note: 端口 8123/2221/2222/9392 均为 2026-12-25 实测空闲；接口形态=非HTTP → 第 6.5 步 OpenAPI 自动跳过；无 Web 登录鉴权（MkDocs 仅监听 127.0.0.1:8123）

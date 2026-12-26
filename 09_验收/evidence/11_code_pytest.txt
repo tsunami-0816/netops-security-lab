@@ -1,0 +1,18 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe -m pytest -q D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\tests
+py : C:\Users\25399\AppData\Local\Programs\Python\Python311\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDepre
+cationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+所在位置 行:1 字符: 66
++ ... ops-security-lab'; py -3.11 -X utf8 '05_代码\make.py' test 2>&1 | Tee-O ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\25399\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-a
+syncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope ex
+plicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "modu
+le", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...............................                                          [100%]
+31 passed in 2.47s
+[make] target=test exit=0

@@ -1,0 +1,20 @@
+{
+  "ts": "2026-12-26 02:39:07",
+  "slices": [
+    {
+      "case": "acl_drop",
+      "files": 3,
+      "out": "evidence/l3_log_slices/acl_drop.md"
+    },
+    {
+      "case": "nmap_scan",
+      "files": 4,
+      "out": "evidence/l3_log_slices/nmap_scan.md"
+    },
+    {
+      "case": "remediation",
+      "files": 4,
+      "out": "evidence/l3_log_slices/remediation.md"
+    }
+  ]
+}

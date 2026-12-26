@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>写作规范 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html" class="on">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>写作规范（style-guide）</h1>
+<p>适用范围：本资料站 <code>docs-site/docs/</code> 下全部手册页。所有页面由 <code>05_代码/scripts/check_site.py</code> 做检索与清单校验。</p>
+<h2>1. 六段固定结构</h2>
+<p>每篇场景页/手册页按以下顺序落笔，缺段不得合并：</p>
+<ol><li><b>标题</b>：<code>类型 + 序号 + 场景名</code>，如「排障 04 · 磁盘满」。</li><li><b>场景说明（或前置检查）</b>：一段话讲清对象与边界；诚实边界（降级/未装/文档化）必须写在最前。</li><li><b>配置命令 / 步骤 / 定位命令</b>：只用可复制执行的命令块（``<code>bash 或 </code>``powershell）。</li><li><b>验证</b>：给出期望输出文字（如 <code>RESULT: PASS ...</code>）或判定阈值。</li><li><b>常见错误 / 根因</b>：至少 1 条，写明原因与处置。</li><li><b>回滚</b>：命令或「只读无回滚」。</li></ol>
+<blockquote>排障页口径：现象 → 定位命令 → 根因 → 恢复 → 验证（与 D-34 一致，五段即六段的变体，把「场景说明」并入现象）。</blockquote>
+<h2>2. 命令行风格</h2>
+<ul><li>所有命令以<b>本机实测可跑</b>为准：Python 用 <code>py -3.11</code>；WSL 命令写全 <code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;...&quot;</code>。</li><li>禁止写「假设/示意」的假命令；未在本机验证的（如 chrony、dnsmasq、openssl）必须标注「真机（已装 …）」。</li><li>占位符用尖括号 <code>&lt;edge-trunk-ip&gt;</code>，并解释取值来源。</li><li>PowerShell 5.1 下不用 <code>&amp;&amp;</code>，用 <code>;</code> 或分行。</li><li>代码块注明语言：<code>bash</code> / <code>powershell</code> / <code>ini</code> / <code>yaml</code> / <code>text</code>。</li></ul>
+<h2>3. 截图与证据标注规范</h2>
+<ul><li>本资料站以<b>文字证据</b>为主：命令行输出写进 <code>evidence/&lt;name&gt;.txt</code> / <code>.json</code>，页面引用「证据：<code>evidence/l6_xxx_fix.txt</code>」。</li><li>如后续补图：命名 <code>&lt;场景&gt;-&lt;日期&gt;-&lt;序号&gt;.png</code>，图下配一行说明「图：……（来源：evidence/…）」，图不超过 1600px 宽。</li><li>所有 PASS 结论必须落到 <code>evidence/</code> 下具体文件，禁止只写「已通过」。</li></ul>
+<h2>4. 术语一致性</h2>
+<ul><li>统一用「命名空间（netns）」「网桥（bridge）」「网络地址转换（MASQUERADE）」「平均恢复时间（MTTR，单位分钟，字段 <code>mttr_min</code>）」。</li><li>英文缩写首次出现给中文 + 英文，之后可只用缩写；完整清单见 <a href="glossary.html">glossary.md</a>。</li></ul>
+<h2>5. 自检</h2>
+<pre><code>py -3.11 05_代码/scripts/check_site.py    # RESULT: PASS site_search=10/10</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

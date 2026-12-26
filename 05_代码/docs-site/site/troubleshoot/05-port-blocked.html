@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>05 端口被拦 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html" class="on">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>排障 05 · 端口被拦</h1>
+<h2>现象</h2>
+<p><code>telnet</code>/<code>curl</code> 目标端口超时（不是 refused）；抓包只见 SYN 不见 SYN-ACK，客户端重传（<code>captures/s2_syn_retrans.pcap</code>）。</p>
+<h2>定位命令</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -L FORWARD -n -v --line-numbers&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -L INPUT -n -v --line-numbers&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge tcpdump -ni any &#x27;tcp and port 8081&#x27; -c 5&quot;</code></pre>
+<h2>根因</h2>
+<ol><li><code>apply_fixes.sh</code> 的 F-05 把 <code>ns-edge</code> <code>INPUT</code>/<code>FORWARD</code> 默认策略设为 <code>DROP</code>，只放行 <code>lo</code> 与 <code>ESTABLISHED,RELATED</code> → 新增服务端口未放行即被拦。</li><li>ACL 规则错写在根命名空间（bridge 转发走 <code>ns-edge</code> 的 FORWARD，不进根 ns）。</li></ol>
+<h2>恢复</h2>
+<pre><code># 放行指定端口（示例 8081）
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -I FORWARD 1 -p tcp --dport 8081 -j ACCEPT&quot;
+# 或撤掉误拦规则
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;ip netns exec ns-edge iptables -D FORWARD -i vlan30 -o vlan20 -j DROP&quot;</code></pre>
+<h2>验证</h2>
+<pre><code>py -3.11 05_代码/netlab/net_check.py → RESULT: PASS connectivity=6/6
+evidence/l1_acl_counters.txt 中对应规则 pkts 不再增长</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

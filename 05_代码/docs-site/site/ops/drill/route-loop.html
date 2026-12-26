@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>演练 · 路由环路 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html" class="on">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>演练 02 · 路由环路（route-loop）</h1>
+<table><tr><th>字段</th><th>内容</th></tr><tr><td>演练时间</td><td>2026-12-25（最近一次：注入/恢复时间见 <code>data/fault_drills.json</code> 的 <code>inject_ts</code> / <code>fix_ts</code>）</td></tr><tr><td>场景</td><td><code>ns-edge</code> 与 <code>ns-dev</code> 路由互指（<code>10.10.99.0/24</code>），且 <code>ns-dev</code> 被误开 <code>ip_forward=1</code> → 转发包在两跳间打转</td></tr><tr><td>现象</td><td><code>ns-office ping 10.10.99.1</code> 报 <code>From 10.10.20.10 icmp_seq=1 Time to live exceeded</code></td></tr><tr><td>根因</td><td>两侧路由互相指回形成环路（<code>ns-edge: 10.10.99.0/24 via 10.10.20.10</code>；<code>ns-dev: 10.10.99.0/24 via 10.10.20.1</code>；<code>ns-dev ip_forward=1</code>）</td></tr><tr><td>恢复</td><td><code>bash 05_代码/netlab/fault_inject.sh --fix route-loop</code>：删除两侧 <code>10.10.99.0/24</code> 环路路由 + 恢复 <code>ns-dev ip_forward=0</code></td></tr><tr><td>耗时（mttr_min）</td><td>0.0（fix_seconds=0；口径 = <code>--fix</code> 命令耗时，不是真实人工排障 MTTR）</td></tr><tr><td>结果</td><td>PASS</td></tr></table>
+<h2>排查路径</h2>
+<ol><li>现象：<code>Time to live exceeded</code> → 典型环路口径；</li><li><code>ip netns exec ns-edge ip route show</code> 看到 <code>10.10.99.0/24 via 10.10.20.10 dev vlan20</code>（指向 ns-dev）；<code>ip netns exec ns-dev ip route show</code> 看到 <code>10.10.99.0/24 via 10.10.20.1 dev eth0</code>（指回 ns-edge）；<code>ip netns exec ns-dev sysctl net.ipv4.ip_forward</code> = 1；</li><li>执行 <code>fault_inject.sh --fix route-loop</code> 删掉两侧误加路由并恢复 <code>ip_forward=0</code> → 复测通过。</li></ol>
+<h2>证据</h2>
+<ul><li>注入：<code>evidence/l6_route-loop_inject.txt</code></li><li>恢复：<code>evidence/l6_route-loop_fix.txt</code></li><li>记录：<code>data/fault_drills.json</code> → <code>case=route-loop</code></li></ul><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

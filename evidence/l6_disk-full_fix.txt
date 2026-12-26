@@ -1,0 +1,4 @@
+[fix] 卸载并清理 /mnt/netlab_disk（umount rc=0）
+[verify] 卸载后写探针 8k → rc=0（预期 0）
+[time] mode=fix case=disk-full seconds=0
+RESULT: PASS case=disk-full mode=fix

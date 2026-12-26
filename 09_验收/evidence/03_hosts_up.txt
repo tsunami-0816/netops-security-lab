@@ -1,0 +1,12 @@
+﻿[make] $ docker compose -f D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\hosts\docker-compose.yml up -d
+py :  Container netops-host1-web Starting 
+所在位置 行:1 字符: 66
++ ... security-lab'; py -3.11 -X utf8 '05_代码\make.py' hosts-up 2>&1 | Tee-O ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container netops-host1-web Starting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container netops-host1-web Started 
+ Container netops-host2-db Starting 
+ Container netops-host2-db Started 
+[make] target=hosts-up exit=0

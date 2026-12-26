@@ -1,0 +1,12 @@
+{
+  "tool": "site_build.py (stdlib fallback; mkdocs-material not installed)",
+  "site_name": "NetOps 安全实训室 · 资料站",
+  "version": "v1.0.0",
+  "nav_items": 31,
+  "pages_built": 31,
+  "missing": [],
+  "search_index_entries": 31,
+  "bytes": 6221,
+  "built_at": "2026-12-26 03:31:13",
+  "out_dir": "05_代码/docs-site/site"
+}

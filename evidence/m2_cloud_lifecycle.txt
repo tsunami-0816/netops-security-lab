@@ -1,0 +1,12 @@
+[2026-12-25 12:17:44] apply    state=none       提交云主机申请单（配额校验：通过）
+[2026-12-25 12:17:44] create   state=running    创建成功 instance_id=i-lab-1225121744 flavor=s6.large.2 os=Ubuntu-22.04 zone=cn-hangzhou-h
+[2026-12-25 12:17:44] status   state=running    instance_id=i-lab-1225121744 flavor=s6.large.2 os=Ubuntu-22.04 zone=cn-hangzhou-h cpu/mem={'vcpu': 2, 'mem_gb': 4, 'price_h': 0.38}
+[2026-12-25 12:17:44] resize   state=running    变配 s6.large.2 → s6.xlarge.4（需重启生效，已模拟完成）
+[2026-12-25 12:17:44] status   state=running    instance_id=i-lab-1225121744 flavor=s6.xlarge.4 os=Ubuntu-22.04 zone=cn-hangzhou-h cpu/mem={'vcpu': 4, 'mem_gb': 16, 'price_h': 1.52}
+[2026-12-25 12:17:44] release  state=released   已释放 i-lab-1225121744（数据盘随实例销毁，镜像保留）
+[2026-12-26 02:39:07] apply    state=none       提交云主机申请单（配额校验：通过）
+[2026-12-26 02:39:07] create   state=running    创建成功 instance_id=i-lab-1226023907 flavor=s6.large.2 os=Ubuntu-22.04 zone=cn-hangzhou-h
+[2026-12-26 02:39:08] status   state=running    instance_id=i-lab-1226023907 flavor=s6.large.2 os=Ubuntu-22.04 zone=cn-hangzhou-h cpu/mem={'vcpu': 2, 'mem_gb': 4, 'price_h': 0.38}
+[2026-12-26 02:39:08] resize   state=running    变配 s6.large.2 → s6.xlarge.4（需重启生效，已模拟完成）
+[2026-12-26 02:39:08] status   state=running    instance_id=i-lab-1226023907 flavor=s6.xlarge.4 os=Ubuntu-22.04 zone=cn-hangzhou-h cpu/mem={'vcpu': 4, 'mem_gb': 16, 'price_h': 1.52}
+[2026-12-26 02:39:08] release  state=released   已释放 i-lab-1226023907（数据盘随实例销毁，镜像保留）

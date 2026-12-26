@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>巡检清单（日/周/月） · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html" class="on">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>巡检清单（日 / 周 / 月）</h1>
+<blockquote>每项都给出<b>可直接复制的命令</b>与<b>判定阈值</b>；结论记入 <code>data/change_log.csv</code>，异常项同步 <code>data/risk_items.xlsx</code>。</blockquote>
+<h2>每日（5 分钟）</h2>
+<table><tr><th>编号</th><th>巡检项</th><th>命令</th><th>判定阈值</th></tr><tr><td>D1</td><td>全网健康</td><td><code>py -3.11 05_代码/scripts/health_check.py</code></td><td><code>core_ok=True</code> 且 up ≥ 6</td></tr><tr><td>D2</td><td>L1 连通性</td><td><code>py -3.11 05_代码/netlab/net_check.py</code></td><td><code>connectivity=6/6</code></td></tr><tr><td>D3</td><td>主机可达</td><td><code>py -3.11 05_代码/scripts/check_hosts.py</code></td><td><code>hosts_ok=3/3</code></td></tr><tr><td>D4</td><td>端口暴露面</td><td><code>py -3.11 05_代码/scans/parse_nmap.py --scan</code></td><td>open≤4，且仅 <code>127.0.0.1</code> 监听</td></tr><tr><td>D5</td><td>磁盘</td><td><code>wsl -d Ubuntu-22.04 -u root -- df -h /</code></td><td>使用率 &lt; 80%</td></tr><tr><td>D6</td><td>ACL 拦截计数</td><td><code>cat evidence/l1_acl_counters.txt</code></td><td>无异常突增（&gt; 1000 pkts/日需复核）</td></tr></table>
+<h2>每周</h2>
+<table><tr><th>编号</th><th>巡检项</th><th>命令</th><th>判定阈值</th></tr><tr><td>W1</td><td>基线复核</td><td><code>py -3.11 05_代码/scripts/recheck.py</code></td><td><code>p0=5/5 failed=0</code>（accepted≤3 且已登记）</td></tr><tr><td>W2</td><td>弱口令/SSH 配置</td><td>`grep -E &quot;PermitRootLogin\</td><td>PermitEmptyPasswords\</td><td>MaxAuthTries&quot; 05_代码/hosts/sshd_config`</td><td>全部 <code>no</code>/<code>≤4</code></td></tr><tr><td>W3</td><td>CVE 对照</td><td><code>py -3.11 05_代码/scripts/cve_fallback.py</code></td><td><code>cve_total=0</code> 或全部已评估</td></tr><tr><td>W4</td><td>审计策略</td><td><code>cat data/audit_policy.conf</code></td><td><code>enabled=true</code>、<code>retention_days=180</code></td></tr><tr><td>W5</td><td>变更台账</td><td>打开 <code>data/change_log.csv</code></td><td>8 列齐全，本周新增均有回滚方案</td></tr><tr><td>W6</td><td>单测</td><td><code>py -3.11 -m pytest 05_代码/tests -q</code></td><td><code>31 passed</code></td></tr></table>
+<h2>每月</h2>
+<table><tr><th>编号</th><th>巡检项</th><th>命令</th><th>判定阈值</th></tr><tr><td>M1</td><td>全量扫描 + 基线重算</td><td><code>py -3.11 05_代码/make.py scan</code>、<code>make.py baseline</code></td><td>与上月差异逐条登记</td></tr><tr><td>M2</td><td>风险台账复核</td><td>打开 <code>data/risk_items.xlsx</code></td><td>高/中/低逐条有责任人与期限</td></tr><tr><td>M3</td><td>演练复核</td><td><code>py -3.11 05_代码/make.py drill</code></td><td>4 类 PASS，<code>avg_mttr_min ≤ 15</code></td></tr><tr><td>M4</td><td>材料版本核对</td><td><code>py -3.11 05_代码/scripts/check_materials.py</code></td><td><code>materials=5/5 missing=0</code></td></tr><tr><td>M5</td><td>资料站检索</td><td><code>py -3.11 05_代码/scripts/check_site.py</code></td><td><code>site_search=10/10</code></td></tr><tr><td>M6</td><td>账号与权限复核</td><td>对照 <code>data/security_policy.conf</code></td><td><code>minlen ≥ 12</code>，离岗账号已禁用</td></tr></table><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

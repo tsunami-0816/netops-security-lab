@@ -1,0 +1,10 @@
+﻿[make] $ wsl -d Ubuntu-22.04 -u root -- bash -lc cd '/mnt/d/lg/project/工作流测试/projects/netops-security-lab/05_代码' && bash netlab/netlab.sh reset
+[netlab] down 完成
+datapath=kernel
+10.10.10.0/24 dev vlan10 proto kernel scope link src 10.10.10.1 
+10.10.20.0/24 dev vlan20 proto kernel scope link src 10.10.20.1 
+10.10.30.0/24 dev vlan30 proto kernel scope link src 10.10.30.1 
+[netlab] WARN: NAT: DEGRADED —— ns-edge 无默认路由/对外出口口（仅 vlan10/20/30 直连网段），MASQUERADE 未生效；不阻断 L1（见 README §5 / D-04）
+[netlab] up 完成
+RESULT: PASS netlab_reset reset_seconds=0
+[make] target=net-reset exit=0

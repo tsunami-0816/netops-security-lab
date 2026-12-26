@@ -1,0 +1,31 @@
+# netops-security-lab L2 主机（D-12 / D-13 · T11）
+# 启动：docker compose -f hosts/docker-compose.yml up -d   （或 py -3.11 make.py hosts-up）
+# 端口约定：2221→host1 sshd / 8081→host1 http / 2222→host2 sshd / 3317→host2 mysql（3307 被本机其它进程占用，顺延 3317）
+# 注意：基线版本 host2 mysql 绑定 0.0.0.0（O-01 FAIL）→ 整改脚本 apply_fixes.sh 改为 127.0.0.1
+services:
+  host1-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.host
+    image: netops-lab-host:1.0
+    container_name: netops-host1-web
+    environment:
+      ROLE: web
+      HOST_LABEL: host1-web
+    ports:
+      - "127.0.0.1:2221:22"
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+
+  host2-db:
+    image: netops-lab-host:1.0
+    container_name: netops-host2-db
+    depends_on:
+      - host1-web
+    environment:
+      ROLE: db
+      HOST_LABEL: host2-db
+    ports:
+      - "127.0.0.1:2222:22"
+      - "127.0.0.1:3317:3306"
+    restart: unless-stopped

@@ -1,0 +1,40 @@
+﻿[4] 收尾后复查 2026-12-26 03:55:52
+-- 本项目端口 8123/2221/2222/8081/3317 监听情况 --
+无（全部空闲：8123/2221/2222/8081/3317 无 Listen）
+-- 同机其他项目占用（未动）--
+端口 15672 PID=55132
+端口 15672 PID=55136
+端口 3307 PID=7072
+端口 3308 PID=55132
+端口 3308 PID=55136
+端口 5672 PID=55132
+端口 5672 PID=55136
+端口 6333 PID=55132
+端口 6333 PID=55136
+端口 6334 PID=55132
+端口 6334 PID=55136
+端口 6379 PID=55132
+端口 6379 PID=5976
+端口 9000 PID=55132
+端口 9000 PID=55136
+端口 9001 PID=55132
+端口 9001 PID=55136
+-- docker ps -a 中本项目容器 --
+无（netops-host1-web / netops-host2-db 已 docker rm）
+-- docker images 中本项目自建镜像 --
+无（netops-lab-host:1.0 已 docker rmi）
+-- 运行中容器（共享/其他项目，未动）--
+rag-minio|Up 2 hours (healthy)
+rag-redis|Up 2 hours (healthy)
+rag-rabbitmq|Up 2 hours (healthy)
+rag-qdrant|Up 2 hours (healthy)
+rag-mysql|Up 2 hours (healthy)
+-- WSL netns 复查 --
+0
+--dnsmasq(netops)--
+1
+-- 残留 python 进程(05_代码) --
+无
+netns_count=0
+dnsmasq_count=0
+ovs_br=

@@ -1,0 +1,15 @@
+{
+  "instance_id": null,
+  "state": "released",
+  "flavor": null,
+  "os": null,
+  "zone": null,
+  "steps": [
+    "apply",
+    "create",
+    "status",
+    "resize",
+    "status",
+    "release"
+  ]
+}

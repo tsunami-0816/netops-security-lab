@@ -1,0 +1,4 @@
+[inject] 重复注入检测：veth-guest ovs VLAN 已是 20（已处于注入态）→ 幂等跳过，不重复注入
+[time] mode=inject case=vlan-mismatch seconds=0
+RESULT: PASS case=vlan-mismatch mode=inject
+[repo] 重复注入：保留原证据 /mnt/d/lg/project/工作流测试/projects/netops-security-lab/evidence/l6_vlan-mismatch_inject.txt（不截断），本次检测记录另存 l6_vlan-mismatch_inject_repeat.txt

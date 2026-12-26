@@ -1,0 +1,11 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\health_check.py
+  [UP      ] netns4       4/4 ['ns-office', 'ns-dev', 'ns-guest', 'ns-edge']
+  [UP      ] datapath     datapath=datapath=kernel (ovs)
+  [UP      ] dnsmasq_x3   running: 3 进程
+  [UP      ] sshd_2221    SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+  [UP      ] sshd_2222    SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+  [UP      ] docs_8123    HTTP/1.0 200 OK
+  [UP      ] nmap         D:\Nmap\nmap.exe
+  [UP      ] docker_hosts netops-host2-db,netops-host1-web
+RESULT: PASS health up=8/8 degraded=0 down=0 core_ok=True
+[make] target=health exit=0

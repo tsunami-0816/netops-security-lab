@@ -1,0 +1,13 @@
+{
+  "applied": [
+    "F-01",
+    "F-02",
+    "F-03",
+    "F-04",
+    "F-05"
+  ],
+  "failed": [],
+  "ok": true,
+  "ts": "2026-12-26 03:29:13",
+  "note": "由 scripts/apply_fixes.sh 写入：applied 仅含执行后校验通过的项；回滚用 --rollback"
+}

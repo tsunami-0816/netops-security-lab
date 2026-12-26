@@ -1,0 +1,3 @@
+10.10.10.0/24 dev vlan10 proto kernel scope link src 10.10.10.1 
+10.10.20.0/24 dev vlan20 proto kernel scope link src 10.10.20.1 
+10.10.30.0/24 dev vlan30 proto kernel scope link src 10.10.30.1 

@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>06 时间漂移 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html" class="on">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>排障 06 · 时间漂移</h1>
+<h2>现象</h2>
+<p><code>date</code> 与标准时间差数分钟以上；日志时间戳对不上；证书校验/审计比对异常；单点登录失败。</p>
+<h2>定位命令</h2>
+<pre><code>wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;date -u; timedatectl 2&gt;/dev/null || true&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;which chronyc || echo chrony-absent&quot;
+wsl -d Ubuntu-22.04 -u root -- bash -lc &quot;cat /etc/systemd/timesyncd.conf 2&gt;/dev/null | grep -i &#x27;^NTP&#x27; || echo timesyncd-not-configured&quot;</code></pre>
+<h2>根因</h2>
+<ul><li>本机 WSL：无 chrony（基线项 O-05 记为<b>接受风险</b>：<code>accepted=3</code> 之一），时间由 Windows 宿主同步，WSL 重启后可能短暂漂移。</li><li>真实环境：未配 NTP 源、防火墙拦 UDP 123、虚机挂起恢复后未同步。</li></ul>
+<h2>恢复</h2>
+<pre><code># 真机（已装 chrony）：
+chronyc makestep &amp;&amp; chronyc tracking
+# WSL/Windows 侧：
+w32tm /resync</code></pre>
+<h2>验证</h2>
+<pre><code>date -u 与标准时间偏差 ≤ 1s
+py -3.11 05_代码/scripts/recheck.py → RESULT: PASS recheck=pass p0=5/5 fixed=14 accepted=3 failed=0</code></pre><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

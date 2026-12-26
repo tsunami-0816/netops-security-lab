@@ -1,0 +1,4 @@
+[inject] ns-edge 新增 FORWARD 规则：-i vlan10 -o vlan20 -j DROP（办公→研发 被误封）
+[detect] ns-office ping 10.10.20.10 → rc=1（预期不通）
+[time] mode=inject case=acl-block seconds=1
+RESULT: PASS case=acl-block mode=inject

@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>信息架构与扩展方案 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html" class="on">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>信息架构与数字化扩展方案</h1>
+<h2>1. 三层导航树（产品 → 版本 → 场景）</h2>
+<pre><code>netops-security-lab（产品，v1.0.0）
+├── 首页（index.md）
+├── 安装手册 install/      安装总览 / 环境准备 / 依赖安装 / 主机搭建 / Windows Server 2019 / 硬件拆装 / 云主机接入
+├── 配置手册 config/       总览 / VLAN 与 Trunk / 路由与 NAT / ACL / DHCP 与 DNS
+├── 排障手册 troubleshoot/ 01 VLAN 不通 … 08 连接数打满（8 篇）
+├── 运维手册 ops/          巡检清单（日/周/月） + drill/ 4 篇演练（vlan-mismatch / route-loop / disk-full / acl-block）
+├── 参考 reference/        写作规范 / 术语表 / 信息架构 / TCP-IP 基础速查
+└── 变更记录 changelog.md  v1.0.0 与 data/change_log.csv CHG-01~CHG-08 对齐</code></pre>
+<h2>2. 页面清单（与 docs/ 实际文件一一对应）</h2>
+<table><tr><th>目录</th><th>文件数</th><th>文件</th></tr><tr><td>根</td><td>2</td><td><code>index.md</code>、<code>changelog.md</code></td></tr><tr><td>install</td><td>7</td><td>index / env-prep / deps-install / host-setup / windows-server-2019 / hardware-disassembly / cloud-host</td></tr><tr><td>config</td><td>5</td><td>index / vlan / routing / acl / dhcp-dns</td></tr><tr><td>troubleshoot</td><td>8</td><td>01-vlan-not-connected / 02-route-loop / 03-dns-failure / 04-disk-full / 05-port-blocked / 06-time-drift / 07-cert-expired / 08-conn-exhausted</td></tr><tr><td>ops</td><td>5</td><td>inspection-checklist + drill/{vlan-mismatch, route-loop, disk-full, acl-block}</td></tr><tr><td>reference</td><td>4</td><td>style-guide / glossary / information-architecture / tcpip-basics</td></tr><tr><td>合计</td><td><b>31</b></td><td>全部在 <code>mkdocs.yml</code> 的 <code>nav</code> 中声明</td></tr></table>
+<h2>3. 检索方案</h2>
+<ul><li><b>首选</b>：MkDocs Material 内置中文检索（<code>language: zh</code> + <code>search</code> 插件，<code>mkdocs build --strict</code> 产 <code>site/search/search_index.json</code>）。<b>本机离线未装 mkdocs-material</b>（P1-04 降级）。</li><li><b>降级（已落地）</b>：<code>05_代码/scripts/site_build.py</code>（Python 标准库）把 <code>docs/**/*.md</code> 生成静态站到 <code>docs-site/site/</code>，并输出 <code>site/search_index.json</code>（每页 <code>location/title/text</code>）。</li><li><b>检索校验</b>：<code>05_代码/scripts/check_site.py</code> 对 <code>search_index.json</code> 断言 10 个关键词命中，写 <code>evidence/l5_search_hit.json</code>，期望 <code>RESULT: PASS site_search=10/10</code>。</li><li>关键词：<code>PVID 30</code> / <code>vlan_filtering</code> / <code>MASQUERADE</code> / <code>conntrack</code> / <code>tmpfs</code> / <code>OpenSSH 9.6p1</code> / <code>mttr_min</code> / <code>巡检清单</code> / <code>fault_inject.sh</code> / <code>br-core</code>。</li></ul>
+<h2>4. 版本与变更对齐</h2>
+<ul><li>当前版本 <b>v1.0.0</b>：对应 <code>data/change_log.csv</code> 的 CHG-01 ~ CHG-08（拓扑/修复/容器/扫描/整改/重建/材料/台账）。</li><li>每次变更：先写 <code>change_log.csv</code> 新行 → 在 <code>changelog.md</code> 加一条同版本号记录 → 跑 <code>check_site.py</code>。</li></ul>
+<h2>5. 数字化扩展路线</h2>
+<table><tr><th>阶段</th><th>动作</th><th>价值</th></tr><tr><td>P0（已做）</td><td>静态站 + 本地检索 10/10 + 证据可追溯</td><td>离线可用、单站交付</td></tr><tr><td>P1</td><td>装 mkdocs-material 后切 <code>mkdocs build --strict</code>（配置已按 Material 写好）</td><td>内置中文检索、导航增强</td></tr><tr><td>P1</td><td>把 <code>evidence/*.json</code> 渲染为页面内联表（构建时注入）</td><td>文档与实测数据同一来源</td></tr><tr><td>P2</td><td>接入 CI：push 后 <code>make.py docs &amp;&amp; check_site.py</code></td><td>文档不过闸不合并</td></tr><tr><td>P2</td><td>多版本切换（<code>mike</code> 插件：v1.0 → v2.0）</td><td>版本层独立</td></tr><tr><td>P3</td><td>演练录像/截图自动入站 + 检索问答（RAG over search_index）</td><td>新人自助排障</td></tr></table><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

@@ -1,0 +1,12 @@
+# netops-security-lab sshd 基线配置（T11 · 整改前基线，故意保留弱项供 L3 基线核查发现）
+# SSHD_VERSION OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+Port 22
+# 基线弱项（L-02 / L-04 / L-05 / O-07）：整改脚本 apply_fixes.sh 会生成 sshd_config.hardened
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+MaxAuthTries 3
+X11Forwarding no
+AllowUsers ops
+Protocol 2
+Subsystem sftp internal-sftp

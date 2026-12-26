@@ -1,0 +1,7 @@
+﻿[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\site_build.py
+RESULT: PASS site_pages=31/31 search_index=31 missing=0
+SITE: D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\docs-site\site   SERVING: py -3.11 05_代码/scripts/site_build.py --serve 8123
+[make] $ C:\Users\25399\AppData\Local\Programs\Python\Python311\python.exe D:\lg\project\工作流测试\projects\netops-security-lab\05_代码\scripts\check_site.py
+RESULT: PASS site_search=10/10 version_aligned=True docs=31
+[make] RESULT: PASS docs
+[make] target=docs exit=0

@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>硬件拆装与上架规范 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html" class="on">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>硬件拆装与上架规范（文档化，真机留第 9 步人工）</h1>
+<blockquote><b>声明</b>：本文为<b>文档化规范</b>，不含实拍照片；真机拆装/上架留第 9 步人工执行并在验收记录签字。自检 6 类部件：内存 / 硬盘 / 网卡 / 电源 / 上架 / 标签。</blockquote>
+<h2>1. 前置检查（防静电）</h2>
+<ul><li>防静电手环接地，或先触摸机箱金属裸露处 5 秒释放静电；禁止在地毯上操作。</li><li>工具：十字螺丝刀（PH2）、扎带、标签纸、托盘；断电并拔电源线后等待 30 秒。</li><li>工单：拆装前拍照编号，拆下螺丝按位放置（磁吸垫或分格盒）。</li></ul>
+<h2>2. 六类部件拆装规范</h2>
+<table><tr><th>部件</th><th>关键步骤</th><th>注意</th></tr><tr><td>内存</td><td>断开卡扣 → 垂直拔出 → 对准缺口压入至卡扣回弹</td><td>防静电；双通道按主板丝印 A1/B1 插</td></tr><tr><td>硬盘</td><td>拆托架螺丝 → 拔 SATA/电源线 → 换盘 → 复位托架</td><td>线缆不硬折；NVMe 注意散热片螺丝</td></tr><tr><td>网卡</td><td>卸挡板螺丝 → 垂直取卡 → 新卡压紧 → 固定挡板</td><td>网口标签与交换机端口号同步登记</td></tr><tr><td>电源</td><td>断电静置 30 秒 → 拔 24pin/8pin → 换电源 → 先接主板后接外设</td><td>模组线用原装，勿混用</td></tr><tr><td>上架</td><td>装导轨 → 两人抬入机柜 → 对齐 U 位 → 前后固定</td><td>重心朝下；机柜前后留 1U 散热</td></tr><tr><td>标签</td><td>设备资产编号 + 管理 IP + 机柜 U 位 + 网口/配线架对应号</td><td>标签朝外可见，打印 dura 标签</td></tr></table>
+<h2>3. 验证</h2>
+<ul><li>上电自检：POST 无报错，内存容量/硬盘/网卡在系统内可见（<code>wmic memorychip get capacity</code> / <code>ipconfig /all</code>）。</li><li>上架后：<code>py -3.11 05_代码/scripts/check_hosts.py</code> 对应主机可达；标签与 <code>data/change_log.csv</code> 台账一致。</li></ul>
+<h2>4. 常见错误</h2>
+<ul><li>开机报警「Memory change detected」：内存未插到位 → 断电重插。</li><li>网卡不识别：PCIe 金手指氧化 → 橡皮擦轻擦后重插。</li><li>标签掉落：普通标签纸不防油 → 换耐久标签。</li></ul>
+<h2>5. 回滚</h2>
+<p>拆装全程留照片与工单；回滚 = 按工单逆序复原旧部件，并在 <code>data/change_log.csv</code> 记一行（时间/变更人/内容/影响/回滚点）。</p><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

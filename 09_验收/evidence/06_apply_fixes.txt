@@ -1,0 +1,6 @@
+﻿[apply_fixes] F-01 OK（sshd_config # SSHD_VERSION = OpenSSH_9.6p1）
+[apply_fixes] F-02 OK（5 项加固参数均已落盘）
+[apply_fixes] F-03 OK（RESULT: PASS closed=10/10）
+[apply_fixes] F-04 OK（策略文件/端口回环/Server 头/MySQL 8.0.41 均已校验）
+[apply_fixes] F-05 OK（iptables -S INPUT：-P INPUT DROP；lo 放行 1 条；ESTABLISHED 放行 1 条）
+RESULT: PASS apply_fixes=5/5

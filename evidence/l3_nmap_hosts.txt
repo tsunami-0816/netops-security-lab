@@ -1,0 +1,13 @@
+# Nmap 7.94 scan initiated Sat Dec 26 03:29:19 2026 as: D:\\Nmap\\nmap.exe -Pn -n -sV --version-light --host-timeout 150s -p 2221,2222,8081,3317 -oX D:\\lg\\project\\工作流测试\\projects\\netops-security-lab\\evidence\\l3_nmap_hosts.xml -oN D:\\lg\\project\\工作流测试\\projects\\netops-security-lab\\evidence\\l3_nmap_hosts.txt 127.0.0.1
+Nmap scan report for 127.0.0.1
+Host is up (0.00076s latency).
+
+PORT     STATE SERVICE    VERSION
+2221/tcp open  ssh        OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+2222/tcp open  ssh        OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)
+3317/tcp open  mysql      MySQL 8.0.41
+8081/tcp open  tcpwrapped
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Dec 26 03:29:21 2026 -- 1 IP address (1 host up) scanned in 1.47 seconds

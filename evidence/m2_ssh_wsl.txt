@@ -1,0 +1,7 @@
+# L2 三台 Linux 主机探测（2026-12-26 03:31:32）
+{"host": "host1-web", "port": 2221, "ok": true, "banner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5"}
+{"host": "host1-web", "port": 8081, "ok": true, "http": "HTTP/1.1 200 OK"}
+{"host": "host2-db", "port": 2222, "ok": true, "banner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5"}
+{"host": "host2-db", "port": 3317, "ok": true, "mysql_version": "8.0.41"}
+{"host": "host3-wsl", "method": "wsl -e（degraded：sshd 未安装）", "ok": true, "detail": "rc=0 uid=0"}
+hosts_ok=3/3 host1=True host2=True host3=True

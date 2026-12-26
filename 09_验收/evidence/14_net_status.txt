@@ -1,0 +1,37 @@
+﻿[make] $ wsl -d Ubuntu-22.04 -u root -- bash -lc cd '/mnt/d/lg/project/工作流测试/projects/netops-security-lab/05_代码' && bash netlab/netlab.sh status
+== ip netns list ==
+ns-edge (id: 3)
+ns-guest (id: 2)
+ns-dev (id: 1)
+ns-office (id: 0)
+== br-core (ovs) ==
+c8b107ab-b248-4486-aefe-4bb3e1b32cd7
+    Bridge br-core
+        Port veth-dev
+            tag: 20
+            Interface veth-dev
+        Port veth-office
+            tag: 10
+            Interface veth-office
+        Port veth-trunk
+            trunks: [10, 20, 30]
+            Interface veth-trunk
+        Port br-core
+            Interface br-core
+                type: internal
+        Port veth-guest
+            tag: 30
+            Interface veth-guest
+    ovs_version: "2.17.12"
+== bridge ==
+32: br-core: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether ca:b3:df:02:8d:4f brd ff:ff:ff:ff:ff:ff promiscuity 1 minmtu 68 maxmtu 65535 
+    openvswitch addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 
+== dnsmasq ==
+-rw-r--r-- 1 root root 6 Dec 26 03:28 /tmp/netops-netlab/vlan10.pid
+-rw-r--r-- 1 root root 6 Dec 26 03:28 /tmp/netops-netlab/vlan20.pid
+-rw-r--r-- 1 root root 6 Dec 26 03:28 /tmp/netops-netlab/vlan30.pid
+== datapath ==
+datapath=kernel
+RESULT: PASS status
+[make] target=net-status exit=0

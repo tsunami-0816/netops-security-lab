@@ -1,0 +1,23 @@
+{
+  "ts": "2026-12-26 03:29:21",
+  "mode": "local_cve_fallback",
+  "note": "OpenVAS 不可用（离线无镜像）→ 本地 CVE 对照表匹配；版本来源见 versions_source",
+  "versions": {
+    "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.5",
+    "mysql": "8.0.41"
+  },
+  "versions_source": {
+    "nmap": {
+      "openssh": "9.6p1 Ubuntu 3ubuntu13.5",
+      "mysql": "8.0.41"
+    },
+    "declared": {
+      "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.5",
+      "mysql": "8.0.41"
+    }
+  },
+  "total": 0,
+  "high": 0,
+  "medium": 0,
+  "findings": []
+}

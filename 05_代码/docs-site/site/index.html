@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>首页 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html" class="on">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>NetOps 安全实训室 · 资料站（v1.0.0）</h1>
+<blockquote>产品：netops-security-lab（等保 2.0 二级实训环境）｜版本：<b>v1.0.0</b>｜站点模板：MkDocs Material（三层导航：产品 → 版本 → 场景）</blockquote>
+<p>本资料站是 <code>netops-security-lab</code> 对外的全部操作文档：从装环境、做配置、排故障到日常巡检与演练。所有命令均可直接复制执行，命令口径以 <code>05_代码/</code> 下的脚本为准。</p>
+<h2>30 秒上手</h2>
+<pre><code># 1) 一键起环境（净依赖检查 → 网络 → 主机 → 健康检查）
+py -3.11 05_代码/make.py up
+
+# 2) 看健康状态（期望 up=6/8，core_ok=True）
+py -3.11 05_代码/scripts/health_check.py
+
+# 3) 构建并校验本资料站（检索 10/10 关键词命中）
+py -3.11 05_代码/scripts/site_build.py
+py -3.11 05_代码/scripts/check_site.py</code></pre>
+<h2>三层导航怎么走</h2>
+<table><tr><th>层</th><th>内容</th><th>入口</th></tr><tr><td>① 产品</td><td>netops-security-lab 实训室本体（网络 / 主机 / 扫描 / 整改 / 演练 / 资料）</td><td>本页</td></tr><tr><td>② 版本</td><td>当前 <b>v1.0.0</b>（见「变更记录」页，与 <code>data/change_log.csv</code> 对齐）</td><td><a href="changelog.html">变更记录</a></td></tr><tr><td>③ 场景</td><td>安装 → 配置 → 排障（8 类）→ 运维（巡检 + 4 场演练）→ 参考</td><td>顶部导航</td></tr></table>
+<h2>环境边界（诚实声明）</h2>
+<ul><li>数据面：<b>Linux bridge（VLAN filtering）降级实现</b>，不是真实交换机 / OVS（本机 WSL 无 <code>ovs-vsctl</code>）；命令对照见 <code>05_代码/netlab/cmd_ref/</code>。</li><li>主机：host1-web（2221/8081）与 host2-db（2222/3317）为 <b>Docker 容器 + Python 协议应答器（<code># MOCK:</code>）</b>，SSH / HTTP / MySQL banner 为仿真；第 3 台主机以 WSL 通道（<code>wsl -e</code>）降级检查。</li><li>扫描：OpenVAS 未启用（回归 <code>cve_fallback</code> 本地 CVE 表）；lynis / oscap 未装，改本地只读探针 20 条（降级声明见 <code>evidence/l3_*_degraded.txt</code>）。</li><li>端口 3307 被占，MySQL 顺延 <b>3317</b>；资料站端口 <b>8123</b>。</li></ul>
+<h2>目录速查</h2>
+<ul><li>安装手册：<code>install/index.md</code></li><li>配置手册：<code>config/index.md</code></li><li>排障手册（8 篇）：<code>troubleshoot/</code></li><li>巡检清单：<code>ops/inspection-checklist.md</code>；演练记录 4 篇：<code>ops/drill/</code></li><li>参考：写作规范 / 术语表 / 信息架构 / TCP-IP 基础</li></ul><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

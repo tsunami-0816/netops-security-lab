@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>术语表与缩略语 · NetOps 安全实训室 · 资料站</title><link rel="stylesheet" href="/style.css"></head><body><header><b>NetOps 安全实训室 · 资料站</b><span>v1.0.0</span><input id="q" placeholder="搜索文档（读取 /search_index.json）" autocomplete="off"><div id="results"></div></header><main><nav><h4></h4>
+<a href="/index.html">首页</a>
+<h4>安装手册</h4>
+<a href="/install/index.html">安装总览</a>
+<a href="/install/env-prep.html">环境准备</a>
+<a href="/install/deps-install.html">依赖安装</a>
+<a href="/install/host-setup.html">主机搭建</a>
+<a href="/install/windows-server-2019.html">Windows Server 2019 差异说明</a>
+<a href="/install/hardware-disassembly.html">硬件拆装与上架规范</a>
+<a href="/install/cloud-host.html">云主机接入</a>
+<h4>配置手册</h4>
+<a href="/config/index.html">配置总览</a>
+<a href="/config/vlan.html">VLAN 与 Trunk</a>
+<a href="/config/routing.html">路由与 NAT</a>
+<a href="/config/acl.html">ACL 访问控制</a>
+<a href="/config/dhcp-dns.html">DHCP 与 DNS</a>
+<h4>排障手册</h4>
+<a href="/troubleshoot/01-vlan-not-connected.html">01 VLAN 不通</a>
+<a href="/troubleshoot/02-route-loop.html">02 路由环路</a>
+<a href="/troubleshoot/03-dns-failure.html">03 DNS 失败</a>
+<a href="/troubleshoot/04-disk-full.html">04 磁盘满</a>
+<a href="/troubleshoot/05-port-blocked.html">05 端口被拦</a>
+<a href="/troubleshoot/06-time-drift.html">06 时间漂移</a>
+<a href="/troubleshoot/07-cert-expired.html">07 证书过期</a>
+<a href="/troubleshoot/08-conn-exhausted.html">08 连接数打满</a>
+<h4>运维手册</h4>
+<a href="/ops/inspection-checklist.html">巡检清单（日/周/月）</a>
+<a href="/ops/drill/vlan-mismatch.html">演练 · VLAN 不匹配</a>
+<a href="/ops/drill/route-loop.html">演练 · 路由环路</a>
+<a href="/ops/drill/disk-full.html">演练 · 磁盘满</a>
+<a href="/ops/drill/acl-block.html">演练 · ACL 误拦</a>
+<h4>参考</h4>
+<a href="/reference/style-guide.html">写作规范</a>
+<a href="/reference/glossary.html" class="on">术语表与缩略语</a>
+<a href="/reference/information-architecture.html">信息架构与扩展方案</a>
+<a href="/reference/tcpip-basics.html">TCP/IP 基础速查</a>
+<a href="/changelog.html">变更记录</a></nav><article><h1>术语表与缩略语</h1>
+<table><tr><th>术语</th><th>英文/缩写</th><th>释义</th><th>本实训室落点</th></tr><tr><td>命名空间</td><td>netns</td><td>Linux 网络隔离单元，独立网卡/路由/iptables 视图</td><td><code>ns-edge</code>、<code>ns-office</code>、<code>ns-dev</code>、<code>ns-guest</code>（共 4 个）</td></tr><tr><td>网桥</td><td>bridge</td><td>二层转发设备；本机用 <code>br-core</code> 开 VLAN filtering 降级模拟交换机</td><td><code>netlab/netlab.sh</code> 的 <code>bridge_up</code></td></tr><tr><td>VLAN 标识</td><td>VID</td><td>802.1Q 标签中的 VLAN 编号（10/20/30）</td><td><code>bridge vlan show</code></td></tr><tr><td>端口默认 VLAN</td><td>PVID</td><td>access 口给未打标帧打的默认 VLAN</td><td><code>veth-office 10 PVID</code> 等</td></tr><tr><td>干道口</td><td>trunk</td><td>承载多个 VLAN 带 tag 的端口，本机为 <code>veth-trunk</code> 承载 10/20/30</td><td><code>config/vlan.md</code></td></tr><tr><td>网络地址转换</td><td>NAT / MASQUERADE</td><td>出网源地址改写；规则须在 <code>ns-edge</code> 自己的 nat 表 POSTROUTING。本机 ns-edge 无对外出口口 → <b>降级未生效</b>（<code>netlab.sh</code> 打 <code>NAT: DEGRADED</code>）</td><td><code>config/routing.md</code></td></tr><tr><td>访问控制列表</td><td>ACL</td><td>按源/目的/端口放行或拒绝；本机用 iptables FORWARD 实现</td><td><code>config/acl.md</code>、<code>fault_inject.sh acl-block</code></td></tr><tr><td>连接跟踪</td><td>conntrack</td><td>内核记录连接状态，容量 <code>nf_conntrack_max</code></td><td><code>troubleshoot/08-conn-exhausted.md</code></td></tr><tr><td>平均恢复时间</td><td>MTTR</td><td>注入→恢复耗时的平均值，单位分钟；字段 <code>mttr_min</code></td><td><code>data/fault_drills.json</code> → <code>avg_mttr_min</code></td></tr><tr><td>审计策略</td><td>audit policy</td><td>审计开启与留存天数</td><td><code>data/audit_policy.conf</code>（<code>retention_days=180</code>）</td></tr><tr><td>口令策略</td><td>security policy</td><td>口令最短长度等</td><td><code>data/security_policy.conf</code>（<code>minlen=12</code>）</td></tr><tr><td>等保定级</td><td>—</td><td>本实训室按二级，S1G1</td><td><code>data/materials/01_定级报告.md</code></td></tr><tr><td>基线核查</td><td>baseline check</td><td>20 条只读探针（L-01~L-10 + O-01~O-10）</td><td><code>data/baseline_checks.csv</code></td></tr><tr><td>风险项</td><td>risk item</td><td>由基线 fail 归并的风险条目</td><td><code>data/risk_items.xlsx</code>（22 条：高9 中10 低3）</td></tr><tr><td>差距分析</td><td>gap analysis</td><td>对照等保条款的差距项</td><td><code>data/gap_analysis.xlsx</code>（12 项）</td></tr><tr><td>证据文件</td><td>evidence</td><td>每项验证的原始输出，落在 <code>evidence/</code></td><td><code>evidence/index.md</code></td></tr><tr><td>设计实施映射表</td><td>D-xx</td><td>架构设计条目 → 实现落点 → 验证证据 的对照</td><td><code>_设计实施映射表.md</code></td></tr></table><div class="foot">NetOps 安全实训室 · 资料站 · v1.0.0 · 本页为离线静态站（mkdocs-material 未安装的降级构建）</div></article></main><script>fetch("/search_index.json").then(r=>r.json()).then(D=>{const q=document.getElementById("q"),R=document.getElementById("results");q.oninput=()=>{const k=q.value.trim().toLowerCase();if(!k){R.style.display="none";return}const h=D.filter(d=>(d.title+d.text).toLowerCase().includes(k)).slice(0,20);R.innerHTML=h.map(d=>`<a href="/${d.location}"><b>${d.title}</b><br><small>${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)-30),0)}${d.text.slice(Math.max(0,d.text.toLowerCase().indexOf(k)),120)}</small></a>`).join("")||"无命中";R.style.display="block"}})</script></body></html>

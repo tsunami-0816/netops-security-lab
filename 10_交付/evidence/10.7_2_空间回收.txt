@@ -1,0 +1,20 @@
+﻿[3] 空间回收（构建产物缓存 + 自建镜像） 2026-12-26 03:55:44
+-- docker system df 删前 --
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          13        11        4.366GB   3.153MB (0%)
+Containers      19        5         3.903MB   3.719MB (95%)
+Local Volumes   20        20        5.693GB   0B (0%)
+Build Cache     62        0         597MB     50.33MB
+删除缓存目录 __pycache__/.pytest_cache × 3 个，释放 0.09 MB
+-- docker rm 本项目已退出容器 --
+netops-host1-web
+netops-host2-db
+-- docker rmi 自建镜像 netops-lab-host:1.0（187MB；基础镜像 python:3.11-slim 保留，make.py hosts-up 可重建）--
+Untagged: netops-lab-host:1.0
+Deleted: sha256:58b4e1ec5f90ca599502adcb76d266ab2f919b239ebb7041882f81c00de8a76f
+-- docker system df 删后 --
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          12        10        4.366GB   3.153MB (0%)
+Containers      17        5         1.905MB   1.72MB (90%)
+Local Volumes   20        20        5.693GB   0B (0%)
+Build Cache     62        0         597MB     50.42MB

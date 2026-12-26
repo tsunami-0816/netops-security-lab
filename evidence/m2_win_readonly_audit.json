@@ -1,0 +1,24 @@
+﻿{
+    "ts":  "2026-12-25 12:18:35",
+    "os":  "Microsoft Windows 11 Home China",
+    "version":  "10.0.26300",
+    "hotfix_recent":  [
+                          "KB5143579 12/24/2026 00:00:00",
+                          "KB5135565 12/09/2026 00:00:00",
+                          "KB5137299 12/09/2026 00:00:00",
+                          "KB5121794 11/21/2026 00:00:00",
+                          "KB5054156 10/20/2025 00:00:00"
+                      ],
+    "firewall":  [
+                     "Domain=True",
+                     "Private=True",
+                     "Public=True"
+                 ],
+    "smb1_state":  "registry SMB1 not set (default disabled)",
+    "defender_realtime":  "True",
+    "defender_signature_age_days":  "0",
+    "local_admin_count":  2,
+    "rdp_disabled":  false,
+    "listening_tcp_count":  56,
+    "readonly":  true
+}
